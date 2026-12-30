@@ -1,0 +1,188 @@
+# DroneLite — 无人机虚拟仿真实训平台
+
+DroneLite 是面向无人机教学与实训场景的 Web 端三维虚拟仿真平台，打开即用，无需登录、数据库或 Docker 环境。首页提供三维机库展示与九宫格实验舱入口，覆盖从结构拆解到飞行控制的 5 个核心实训模块，以及植保、测绘和无人机足球 3 个行业应用场景。
+
+## 功能模块
+
+### 核心实训舱
+
+| 模块 | 路由 | 主要内容 |
+| --- | --- | --- |
+| 结构认知 | `/structure` | 四轴 `Quad X` 三维爆炸拆解与系统层级认知（结构/动力/控制/供电） |
+| 电路连接 | `/circuit` | 基于 `React Flow` 的端口级接线交互、供电分配与信号链路校验 |
+| 装配实训 | `/assembly` | 基于 `dnd-kit` 的 8 步标准工艺装调、工位匹配与质检反馈 |
+| 故障诊断 | `/fault` | 覆盖多故障域的案例库、测点数据采集与根因推理验证 |
+| 飞行仿真 | `/flight` | 起飞前安全检查、电机解锁、起飞、悬停、姿态控制与降落训练 |
+
+### 行业应用场景（场景大厅 `/scenarios`）
+
+| 场景 | 路由 | 主要内容 |
+| --- | --- | --- |
+| 植保模拟 | `/scenarios/crop-protection` | 农田喷洒作业规划与精准喷幅模拟 |
+| 无人机测绘 | `/scenarios/surveying` | 正射（DOM）、五向倾斜摄影与 LiDAR 点云采集及像控精度复盘 |
+| 无人机足球 | `/scenarios/drone-football` | FIDA Class 40 (D-40) / FAI F9A-A 三维网笼对抗、越位与点球规则模拟 |
+
+## 技术栈
+
+- **前端**：React 18、TypeScript、Vite 5、Three.js / `@react-three/fiber` / `@react-three/drei`、`React Flow`、`dnd-kit`、Emotion、`@tanstack/react-query`、Vitest
+- **后端**：Express 4、TypeScript、Zod、Helmet、CORS、`express-rate-limit`、Vitest / Supertest
+- **3D 资产管线**：Blender Python（headless 脚本生成/精修 `.glb` 模型与预览图）
+
+## 目录结构
+
+```text
+DroneLite/
+├── backend/              # Express 课程目录只读 API（无数据库、无登录依赖）
+├── frontend/             # React + Vite + Three.js 前端应用与静态 3D 模型资源
+│   ├── public/images/    # 九宫格舱位与场景预览图
+│   ├── public/models/    # GLB 三维模型资产
+│   └── src/              # 页面、组件、仿真引擎与测试
+├── script/               # 开发启停脚本与 Blender 资产生成脚本
+│   ├── dev.mjs           # 统一开发进程管理核心（start/restart/stop/status）
+│   ├── start-dev.*       # 启动前后端（.sh / .ps1 / .bat）
+│   ├── restart-dev.*     # 重启前后端（.sh / .ps1 / .bat）
+│   ├── stop-dev.*        # 停止由脚本管理的前后端进程（.sh / .ps1 / .bat）
+│   ├── status-dev.*      # 查看运行状态与健康检查（.sh / .ps1 / .bat）
+│   └── blender/          # Blender 三维模型生成与精修脚本
+├── docs/
+│   └── design-standards.md  # 各核心模块工程设计标准参考
+└── README.md
+```
+
+## 环境要求
+
+- **Node.js 18+** 与 **npm**（本地运行不需要 Docker 或 PostgreSQL）
+- **Blender**（可选，仅在重新生成或精修 `.glb` 三维资产时需要）
+
+## 快速启动
+
+### 一键脚本（推荐）
+
+所有开发脚本统一收口在 `script/` 目录下，支持 macOS / Linux / Windows。
+
+macOS / Linux：
+
+```bash
+./script/start-dev.sh     # 首次启动：自动准备 .env、按需安装依赖并启动前后端
+./script/status-dev.sh    # 查看进程和健康检查状态
+./script/restart-dev.sh   # 重启前后端服务
+./script/stop-dev.sh      # 停止脚本管理的前后端进程
+```
+
+Windows PowerShell（也可直接双击对应 `.bat`）：
+
+```powershell
+.\script\start-dev.ps1
+.\script\status-dev.ps1
+.\script\restart-dev.ps1
+.\script\stop-dev.ps1
+```
+
+附加选项：
+
+```bash
+./script/start-dev.sh --install   # 强制重新执行 npm install
+node script/dev.mjs help          # 查看完整命令说明
+```
+
+启动后默认地址：
+
+- 前端：`http://localhost:5173`
+- 后端：`http://localhost:3001`
+- 运行日志与 PID 记录：`.run/`（已在 `.gitignore` 中忽略）
+
+Vite HMR 与 `tsx watch` 会自动热重载源码，普通代码修改无需手动重启。
+
+### 手动启动
+
+```bash
+# 1. 复制后端环境变量模板
+cp backend/.env.example backend/.env
+
+# 2. 安装并启动后端
+cd backend && npm install && npm run dev
+
+# 3. 新开终端安装并启动前端
+cd frontend && npm install && npm run dev
+```
+
+## 后端接口与配置
+
+`backend/.env.example`（仅包含公开模板变量；本地 `backend/.env` 已在 `.gitignore` 中忽略，请勿提交真实环境配置）：
+
+```env
+PORT=3001
+CORS_ORIGIN=http://localhost:5173
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+```
+
+只读接口一览：
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| `GET` | `/health` | 服务健康检查 |
+| `GET` | `/ready` | 服务就绪检查 |
+| `GET` | `/api/dashboard` | 核心训练模块目录 |
+| `GET` | `/api/experiments` | 实验列表摘要 |
+| `GET` | `/api/modules/:key` | 指定模块详情（`structure` / `circuit` / `assembly` / `fault` / `flight`） |
+
+## 3D 资产脚本
+
+`script/blender/` 下保留用于生成与精修三维资产的脚本：
+
+- `build_drone_soccer_arena.py`：生成无人机足球 FIDA D-40 赛场与球机 `.glb` 及预览图
+- `build_flight_exam_field.py`：生成飞行考核场地 `.glb`、碰撞体数据及预览图
+- `refine_surveying_environment.py`：对测绘场地 `.glb` 进行植被与料堆细节精修
+
+运行示例（添加 `-- --inspect` 时输出到已忽略的 `outputs/` 目录）：
+
+```bash
+blender --background --python script/blender/build_drone_soccer_arena.py -- --inspect
+```
+
+macOS 下若命令行 `blender` 指向有问题，可直接调用 `/Applications/Blender.app/Contents/MacOS/Blender`。
+
+## 开发检查与测试
+
+```bash
+# 前端
+cd frontend
+npm run type-check
+npm run lint
+npm run build
+npm test -- --run
+
+# 后端
+cd backend
+npm run type-check
+npm run lint
+npm run build
+npm test -- --run
+```
+
+代码格式化可使用 `npm run lint:fix` 和 `npm run format`。
+
+## 后续规划（Roadmap）
+
+当前版本保留「前端 + 轻量只读后端」架构，后端仅向 5 个核心实训舱（`structure` / `circuit` / `assembly` / `fault` / `flight`）提供静态课程目录接口；场景大厅与 3 个行业场景已可纯前端独立运行。后续计划如下：
+
+- **架构与部署**：
+  - 按需扩展后端为完整教学服务（持久化数据库、用户与角色体系、训练记录存档、任务发布与自动评分）；
+  - 同时保留「静态前端部署」备选方案：若用于轻量演示，可将 `backend/src/content/` 静态课程数据在构建期接入前端，支持无后端静态托管。
+- **仿真与场景体验**：
+  - 持续完善飞行考核场地物理碰撞、边界约束与评分反馈；
+  - 验证并按需切换更精细的测绘场地三维资产（`refine_surveying_environment.py`）；
+  - 深化无人机足球 AI 对抗策略、赛事规则细节与回放体验。
+- **工程化与开源完善**：
+  - 清理 `backend/package.json` 中历史遗留的未引用依赖；
+  - 补充 `LICENSE` 文件与 CI 自动化检查（`type-check` / `lint` / `build` / 单元测试）；
+  - 完善关键三维交互流程的浏览器端 E2E 回归验证。
+
+## 相关文档
+
+- [docs/design-standards.md](./docs/design-standards.md)：四轴 `Quad X` 各实训模块的设计标准与技术选型依据。
+
+## 致谢
+
+感谢 [linux.do](https://linux.do) 社区的支持！

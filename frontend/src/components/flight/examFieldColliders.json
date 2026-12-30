@@ -1,0 +1,955 @@
+{
+  "version": 1,
+  "defaultTurfElevation": -0.08,
+  "worldBounds": {
+    "minX": -56.0,
+    "maxX": 52.0,
+    "minZ": -48.0,
+    "maxZ": 46.0,
+    "maxY": 24.0
+  },
+  "groundZones": [
+    {
+      "id": "exam_asphalt",
+      "minX": -22.4,
+      "maxX": 22.4,
+      "minZ": -23.8,
+      "maxZ": 22.4,
+      "elevation": 0.0
+    },
+    {
+      "id": "south_apron",
+      "minX": -22.2,
+      "maxX": 22.2,
+      "minZ": -24.4,
+      "maxZ": -18.4,
+      "elevation": 0.002
+    },
+    {
+      "id": "west_hangar_apron",
+      "minX": -39.4,
+      "maxX": -22.4,
+      "minZ": -6.5,
+      "maxZ": 11.5,
+      "elevation": 0.0
+    },
+    {
+      "id": "south_driveway",
+      "minX": 11.1,
+      "maxX": 16.9,
+      "minZ": -35.4,
+      "maxZ": -24.2,
+      "elevation": 0.0
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "cone_Fig8_L_CenterCone",
+      "kind": "cylinder",
+      "x": -4.2,
+      "z": 10.5,
+      "radius": 0.17,
+      "minY": 0.004,
+      "maxY": 0.626
+    },
+    {
+      "id": "cone_Fig8_R_CenterCone",
+      "kind": "cylinder",
+      "x": 4.2,
+      "z": 10.5,
+      "radius": 0.17,
+      "minY": 0.004,
+      "maxY": 0.626
+    },
+    {
+      "id": "boundary_pylon_1",
+      "kind": "cylinder",
+      "x": -17.5,
+      "z": 19.5,
+      "radius": 0.14,
+      "minY": 0.0,
+      "maxY": 2.32
+    },
+    {
+      "id": "boundary_pylon_2",
+      "kind": "cylinder",
+      "x": 17.5,
+      "z": 19.5,
+      "radius": 0.14,
+      "minY": 0.0,
+      "maxY": 2.32
+    },
+    {
+      "id": "boundary_pylon_3",
+      "kind": "cylinder",
+      "x": -17.5,
+      "z": -15.0,
+      "radius": 0.14,
+      "minY": 0.0,
+      "maxY": 2.32
+    },
+    {
+      "id": "boundary_pylon_4",
+      "kind": "cylinder",
+      "x": 17.5,
+      "z": -15.0,
+      "radius": 0.14,
+      "minY": 0.0,
+      "maxY": 2.32
+    },
+    {
+      "id": "cone_EdgeCone_1",
+      "kind": "cylinder",
+      "x": -18.6,
+      "z": -13.5,
+      "radius": 0.17,
+      "minY": 0.0,
+      "maxY": 0.662
+    },
+    {
+      "id": "cone_EdgeCone_2",
+      "kind": "cylinder",
+      "x": 18.6,
+      "z": -13.5,
+      "radius": 0.17,
+      "minY": 0.0,
+      "maxY": 0.662
+    },
+    {
+      "id": "cone_EdgeCone_3",
+      "kind": "cylinder",
+      "x": -18.6,
+      "z": 2.5,
+      "radius": 0.17,
+      "minY": 0.0,
+      "maxY": 0.662
+    },
+    {
+      "id": "cone_EdgeCone_4",
+      "kind": "cylinder",
+      "x": 18.6,
+      "z": 2.5,
+      "radius": 0.17,
+      "minY": 0.0,
+      "maxY": 0.662
+    },
+    {
+      "id": "cone_EdgeCone_5",
+      "kind": "cylinder",
+      "x": -18.6,
+      "z": 18.0,
+      "radius": 0.17,
+      "minY": 0.0,
+      "maxY": 0.662
+    },
+    {
+      "id": "cone_EdgeCone_6",
+      "kind": "cylinder",
+      "x": 18.6,
+      "z": 18.0,
+      "radius": 0.17,
+      "minY": 0.0,
+      "maxY": 0.662
+    },
+    {
+      "id": "fence_Fence_North",
+      "kind": "box",
+      "minX": -23.72,
+      "maxX": 23.72,
+      "minY": -0.13,
+      "maxY": 2.06,
+      "minZ": 23.48,
+      "maxZ": 23.72
+    },
+    {
+      "id": "fence_Fence_East",
+      "kind": "box",
+      "minX": 23.48,
+      "maxX": 23.72,
+      "minY": -0.13,
+      "maxY": 2.06,
+      "minZ": -24.92,
+      "maxZ": 23.72
+    },
+    {
+      "id": "fence_Fence_West_N",
+      "kind": "box",
+      "minX": -23.72,
+      "maxX": -23.48,
+      "minY": -0.13,
+      "maxY": 2.06,
+      "minZ": 5.08,
+      "maxZ": 23.72
+    },
+    {
+      "id": "fence_Fence_West_S",
+      "kind": "box",
+      "minX": -23.72,
+      "maxX": -23.48,
+      "minY": -0.13,
+      "maxY": 2.06,
+      "minZ": -24.92,
+      "maxZ": -0.28
+    },
+    {
+      "id": "gate_pillar_Gate_HangarService_-1",
+      "kind": "cylinder",
+      "x": -23.6,
+      "z": 5.19,
+      "radius": 0.22,
+      "minY": 0.0,
+      "maxY": 2.66
+    },
+    {
+      "id": "gate_pillar_Gate_HangarService_1",
+      "kind": "cylinder",
+      "x": -23.6,
+      "z": -0.39,
+      "radius": 0.22,
+      "minY": 0.0,
+      "maxY": 2.66
+    },
+    {
+      "id": "fence_Fence_South_W",
+      "kind": "box",
+      "minX": -23.72,
+      "maxX": 11.62,
+      "minY": -0.13,
+      "maxY": 2.06,
+      "minZ": -24.92,
+      "maxZ": -24.68
+    },
+    {
+      "id": "fence_Fence_South_E",
+      "kind": "box",
+      "minX": 16.38,
+      "maxX": 23.72,
+      "minY": -0.13,
+      "maxY": 2.06,
+      "minZ": -24.92,
+      "maxZ": -24.68
+    },
+    {
+      "id": "gate_pillar_Gate_MainEntrance_-1",
+      "kind": "cylinder",
+      "x": 11.51,
+      "z": -24.8,
+      "radius": 0.22,
+      "minY": 0.0,
+      "maxY": 2.66
+    },
+    {
+      "id": "gate_pillar_Gate_MainEntrance_1",
+      "kind": "cylinder",
+      "x": 16.49,
+      "z": -24.8,
+      "radius": 0.22,
+      "minY": 0.0,
+      "maxY": 2.66
+    },
+    {
+      "id": "pavilion_deck",
+      "kind": "box",
+      "minX": -2.7,
+      "maxX": 5.9,
+      "minY": 0.0,
+      "maxY": 0.14,
+      "minZ": -23.6,
+      "maxZ": -19.2
+    },
+    {
+      "id": "pavilion_col_-3.6_-1.6",
+      "kind": "cylinder",
+      "x": -2.0,
+      "z": -19.75,
+      "radius": 0.09,
+      "minY": 0.14,
+      "maxY": 3.09
+    },
+    {
+      "id": "pavilion_col_-3.6_1.6",
+      "kind": "cylinder",
+      "x": -2.0,
+      "z": -23.05,
+      "radius": 0.09,
+      "minY": 0.14,
+      "maxY": 3.09
+    },
+    {
+      "id": "pavilion_col_-1.2_-1.6",
+      "kind": "cylinder",
+      "x": 0.4,
+      "z": -19.75,
+      "radius": 0.09,
+      "minY": 0.14,
+      "maxY": 3.09
+    },
+    {
+      "id": "pavilion_col_-1.2_1.6",
+      "kind": "cylinder",
+      "x": 0.4,
+      "z": -23.05,
+      "radius": 0.09,
+      "minY": 0.14,
+      "maxY": 3.09
+    },
+    {
+      "id": "pavilion_col_1.2_-1.6",
+      "kind": "cylinder",
+      "x": 2.8,
+      "z": -19.75,
+      "radius": 0.09,
+      "minY": 0.14,
+      "maxY": 3.09
+    },
+    {
+      "id": "pavilion_col_1.2_1.6",
+      "kind": "cylinder",
+      "x": 2.8,
+      "z": -23.05,
+      "radius": 0.09,
+      "minY": 0.14,
+      "maxY": 3.09
+    },
+    {
+      "id": "pavilion_col_3.6_-1.6",
+      "kind": "cylinder",
+      "x": 5.2,
+      "z": -19.75,
+      "radius": 0.09,
+      "minY": 0.14,
+      "maxY": 3.09
+    },
+    {
+      "id": "pavilion_col_3.6_1.6",
+      "kind": "cylinder",
+      "x": 5.2,
+      "z": -23.05,
+      "radius": 0.09,
+      "minY": 0.14,
+      "maxY": 3.09
+    },
+    {
+      "id": "pavilion_roof_eave",
+      "kind": "box",
+      "minX": -2.62,
+      "maxX": 5.82,
+      "minY": 2.63,
+      "maxY": 3.41,
+      "minZ": -23.62,
+      "maxZ": -19.18
+    },
+    {
+      "id": "pavilion_roof_ridge",
+      "kind": "box",
+      "minX": -2.62,
+      "maxX": 5.82,
+      "minY": 3.39,
+      "maxY": 3.97,
+      "minZ": -22.55,
+      "maxZ": -20.25
+    },
+    {
+      "id": "examiner_desk_and_monitors",
+      "kind": "box",
+      "minX": -1.32,
+      "maxX": 4.52,
+      "minY": 0.14,
+      "maxY": 1.5,
+      "minZ": -21.12,
+      "maxZ": -20.12
+    },
+    {
+      "id": "person_Examiner_Chief",
+      "kind": "cylinder",
+      "x": 1.6,
+      "z": -21.61,
+      "radius": 0.28,
+      "minY": 0.14,
+      "maxY": 1.56
+    },
+    {
+      "id": "pavilion_ballast_-1",
+      "kind": "box",
+      "minX": -3.43,
+      "maxX": -2.87,
+      "minY": 0.0,
+      "maxY": 0.42,
+      "minZ": -23.23,
+      "maxZ": -22.67
+    },
+    {
+      "id": "pavilion_ballast_1",
+      "kind": "box",
+      "minX": 6.07,
+      "maxX": 6.63,
+      "minY": 0.0,
+      "maxY": 0.42,
+      "minZ": -23.23,
+      "maxZ": -22.67
+    },
+    {
+      "id": "person_Pilot_Candidate",
+      "kind": "cylinder",
+      "x": -5.2,
+      "z": -17.0,
+      "radius": 0.28,
+      "minY": 0.022,
+      "maxY": 1.842
+    },
+    {
+      "id": "pilot_gcs_pedestal",
+      "kind": "cylinder",
+      "x": -6.75,
+      "z": -16.65,
+      "radius": 0.4,
+      "minY": 0.0,
+      "maxY": 1.72
+    },
+    {
+      "id": "person_Safety_Observer",
+      "kind": "cylinder",
+      "x": 3.8,
+      "z": -17.2,
+      "radius": 0.28,
+      "minY": 0.0,
+      "maxY": 1.82
+    },
+    {
+      "id": "preflight_bench_and_cases",
+      "kind": "box",
+      "minX": 9.2,
+      "maxX": 13.2,
+      "minY": 0.0,
+      "maxY": 1.6,
+      "minZ": -18.21,
+      "maxZ": -16.74
+    },
+    {
+      "id": "fire_safety_station",
+      "kind": "box",
+      "minX": 13.57,
+      "maxX": 14.53,
+      "minY": 0.0,
+      "maxY": 0.74,
+      "minZ": -17.68,
+      "maxZ": -17.12
+    },
+    {
+      "id": "bollard_CheckIn_Bollard_L",
+      "kind": "cylinder",
+      "x": 8.75,
+      "z": -17.4,
+      "radius": 0.12,
+      "minY": 0.0,
+      "maxY": 0.9
+    },
+    {
+      "id": "bollard_CheckIn_Bollard_R",
+      "kind": "cylinder",
+      "x": 14.85,
+      "z": -17.4,
+      "radius": 0.12,
+      "minY": 0.0,
+      "maxY": 0.9
+    },
+    {
+      "id": "windsock_mast",
+      "kind": "cylinder",
+      "x": 19.8,
+      "z": -6.2,
+      "radius": 0.18,
+      "minY": 0.0,
+      "maxY": 7.12
+    },
+    {
+      "id": "windsock_fabric",
+      "kind": "box",
+      "minX": 17.2,
+      "maxX": 20.45,
+      "minY": 6.2,
+      "maxY": 7.1,
+      "minZ": -6.6,
+      "maxZ": -5.1
+    },
+    {
+      "id": "weather_station_box",
+      "kind": "cylinder",
+      "x": 19.8,
+      "z": -6.92,
+      "radius": 0.24,
+      "minY": 0.0,
+      "maxY": 1.4
+    },
+    {
+      "id": "hangar_building_shell",
+      "kind": "box",
+      "minX": -38.25,
+      "maxX": -26.55,
+      "minY": 0.0,
+      "maxY": 5.74,
+      "minZ": -4.85,
+      "maxZ": 9.65
+    },
+    {
+      "id": "hangar_roof_tier1",
+      "kind": "box",
+      "minX": -38.58,
+      "maxX": -26.22,
+      "minY": 5.6,
+      "maxY": 6.06,
+      "minZ": -5.18,
+      "maxZ": 9.98
+    },
+    {
+      "id": "hangar_roof_tier2",
+      "kind": "box",
+      "minX": -38.58,
+      "maxX": -26.22,
+      "minY": 6.04,
+      "maxY": 6.56,
+      "minZ": -2.8,
+      "maxZ": 7.6
+    },
+    {
+      "id": "hangar_roof_tier3",
+      "kind": "box",
+      "minX": -38.58,
+      "maxX": -26.22,
+      "minY": 6.54,
+      "maxY": 7.04,
+      "minZ": -0.6,
+      "maxZ": 5.4
+    },
+    {
+      "id": "hangar_roof_ridge",
+      "kind": "box",
+      "minX": -38.58,
+      "maxX": -26.22,
+      "minY": 7.02,
+      "maxY": 7.49,
+      "minZ": 1.2,
+      "maxZ": 3.6
+    },
+    {
+      "id": "hangar_east_canopy",
+      "kind": "box",
+      "minX": -26.8,
+      "maxX": -24.92,
+      "minY": 4.44,
+      "maxY": 4.72,
+      "minZ": -4.4,
+      "maxZ": 7.3
+    },
+    {
+      "id": "hangar_hvac_units",
+      "kind": "box",
+      "minX": -36.45,
+      "maxX": -31.95,
+      "minY": 0.0,
+      "maxY": 1.38,
+      "minZ": -6.5,
+      "maxZ": -4.8
+    },
+    {
+      "id": "bollard_BayDoor_Bollard_N",
+      "kind": "cylinder",
+      "x": -26.15,
+      "z": 6.38,
+      "radius": 0.12,
+      "minY": 0.0,
+      "maxY": 0.97
+    },
+    {
+      "id": "bollard_BayDoor_Bollard_S",
+      "kind": "cylinder",
+      "x": -26.15,
+      "z": 0.22,
+      "radius": 0.12,
+      "minY": 0.0,
+      "maxY": 0.97
+    },
+    {
+      "id": "floodlight_tower_1",
+      "kind": "cylinder",
+      "x": -21.2,
+      "z": 21.2,
+      "radius": 0.22,
+      "minY": 0.0,
+      "maxY": 9.55
+    },
+    {
+      "id": "floodlight_head_1",
+      "kind": "cylinder",
+      "x": -21.2,
+      "z": 21.2,
+      "radius": 0.95,
+      "minY": 9.05,
+      "maxY": 9.75
+    },
+    {
+      "id": "floodlight_tower_2",
+      "kind": "cylinder",
+      "x": 21.2,
+      "z": 21.2,
+      "radius": 0.22,
+      "minY": 0.0,
+      "maxY": 9.55
+    },
+    {
+      "id": "floodlight_head_2",
+      "kind": "cylinder",
+      "x": 21.2,
+      "z": 21.2,
+      "radius": 0.95,
+      "minY": 9.05,
+      "maxY": 9.75
+    },
+    {
+      "id": "floodlight_tower_3",
+      "kind": "cylinder",
+      "x": -21.2,
+      "z": -22.2,
+      "radius": 0.22,
+      "minY": 0.0,
+      "maxY": 9.55
+    },
+    {
+      "id": "floodlight_head_3",
+      "kind": "cylinder",
+      "x": -21.2,
+      "z": -22.2,
+      "radius": 0.95,
+      "minY": 9.05,
+      "maxY": 9.75
+    },
+    {
+      "id": "floodlight_tower_4",
+      "kind": "cylinder",
+      "x": 21.2,
+      "z": -22.2,
+      "radius": 0.22,
+      "minY": 0.0,
+      "maxY": 9.55
+    },
+    {
+      "id": "floodlight_head_4",
+      "kind": "cylinder",
+      "x": 21.2,
+      "z": -22.2,
+      "radius": 0.95,
+      "minY": 9.05,
+      "maxY": 9.75
+    },
+    {
+      "id": "tree_trunk_Tree_1",
+      "kind": "cylinder",
+      "x": -36.5,
+      "z": 26.0,
+      "radius": 0.3125,
+      "minY": -0.08,
+      "maxY": 2.92
+    },
+    {
+      "id": "tree_canopy_Tree_1",
+      "kind": "cylinder",
+      "x": -36.5,
+      "z": 26.0,
+      "radius": 1.9375,
+      "minY": 2.7325,
+      "maxY": 5.9825
+    },
+    {
+      "id": "tree_trunk_Tree_2",
+      "kind": "cylinder",
+      "x": -28.0,
+      "z": 28.5,
+      "radius": 0.275,
+      "minY": -0.08,
+      "maxY": 2.56
+    },
+    {
+      "id": "tree_canopy_Tree_2",
+      "kind": "cylinder",
+      "x": -28.0,
+      "z": 28.5,
+      "radius": 1.705,
+      "minY": 2.395,
+      "maxY": 5.255
+    },
+    {
+      "id": "tree_trunk_Tree_3",
+      "kind": "cylinder",
+      "x": -19.5,
+      "z": 28.0,
+      "radius": 0.33,
+      "minY": -0.08,
+      "maxY": 3.088
+    },
+    {
+      "id": "tree_canopy_Tree_3",
+      "kind": "cylinder",
+      "x": -19.5,
+      "z": 28.0,
+      "radius": 2.046,
+      "minY": 2.89,
+      "maxY": 6.322
+    },
+    {
+      "id": "tree_trunk_Tree_4",
+      "kind": "cylinder",
+      "x": -11.0,
+      "z": 29.2,
+      "radius": 0.2875,
+      "minY": -0.08,
+      "maxY": 2.68
+    },
+    {
+      "id": "tree_canopy_Tree_4",
+      "kind": "cylinder",
+      "x": -11.0,
+      "z": 29.2,
+      "radius": 1.7825,
+      "minY": 2.5075,
+      "maxY": 5.4975
+    },
+    {
+      "id": "tree_trunk_Tree_5",
+      "kind": "cylinder",
+      "x": -2.5,
+      "z": 28.4,
+      "radius": 0.32,
+      "minY": -0.08,
+      "maxY": 2.992
+    },
+    {
+      "id": "tree_canopy_Tree_5",
+      "kind": "cylinder",
+      "x": -2.5,
+      "z": 28.4,
+      "radius": 1.984,
+      "minY": 2.8,
+      "maxY": 6.128
+    },
+    {
+      "id": "tree_trunk_Tree_6",
+      "kind": "cylinder",
+      "x": 6.8,
+      "z": 28.8,
+      "radius": 0.295,
+      "minY": -0.08,
+      "maxY": 2.752
+    },
+    {
+      "id": "tree_canopy_Tree_6",
+      "kind": "cylinder",
+      "x": 6.8,
+      "z": 28.8,
+      "radius": 1.829,
+      "minY": 2.575,
+      "maxY": 5.643
+    },
+    {
+      "id": "tree_trunk_Tree_7",
+      "kind": "cylinder",
+      "x": 16.0,
+      "z": 28.2,
+      "radius": 0.3375,
+      "minY": -0.08,
+      "maxY": 3.16
+    },
+    {
+      "id": "tree_canopy_Tree_7",
+      "kind": "cylinder",
+      "x": 16.0,
+      "z": 28.2,
+      "radius": 2.0925,
+      "minY": 2.9575,
+      "maxY": 6.4675
+    },
+    {
+      "id": "tree_trunk_Tree_8",
+      "kind": "cylinder",
+      "x": 25.5,
+      "z": 27.5,
+      "radius": 0.305,
+      "minY": -0.08,
+      "maxY": 2.848
+    },
+    {
+      "id": "tree_canopy_Tree_8",
+      "kind": "cylinder",
+      "x": 25.5,
+      "z": 27.5,
+      "radius": 1.891,
+      "minY": 2.665,
+      "maxY": 5.837
+    },
+    {
+      "id": "tree_trunk_Tree_9",
+      "kind": "cylinder",
+      "x": 29.2,
+      "z": 19.0,
+      "radius": 0.28,
+      "minY": -0.08,
+      "maxY": 2.608
+    },
+    {
+      "id": "tree_canopy_Tree_9",
+      "kind": "cylinder",
+      "x": 29.2,
+      "z": 19.0,
+      "radius": 1.736,
+      "minY": 2.44,
+      "maxY": 5.352
+    },
+    {
+      "id": "tree_trunk_Tree_10",
+      "kind": "cylinder",
+      "x": 29.8,
+      "z": 10.5,
+      "radius": 0.31,
+      "minY": -0.08,
+      "maxY": 2.896
+    },
+    {
+      "id": "tree_canopy_Tree_10",
+      "kind": "cylinder",
+      "x": 29.8,
+      "z": 10.5,
+      "radius": 1.922,
+      "minY": 2.71,
+      "maxY": 5.934
+    },
+    {
+      "id": "tree_trunk_Tree_11",
+      "kind": "cylinder",
+      "x": 29.0,
+      "z": 1.5,
+      "radius": 0.27,
+      "minY": -0.08,
+      "maxY": 2.512
+    },
+    {
+      "id": "tree_canopy_Tree_11",
+      "kind": "cylinder",
+      "x": 29.0,
+      "z": 1.5,
+      "radius": 1.674,
+      "minY": 2.35,
+      "maxY": 5.158
+    },
+    {
+      "id": "tree_trunk_Tree_12",
+      "kind": "cylinder",
+      "x": -43.0,
+      "z": 15.5,
+      "radius": 0.305,
+      "minY": -0.08,
+      "maxY": 2.848
+    },
+    {
+      "id": "tree_canopy_Tree_12",
+      "kind": "cylinder",
+      "x": -43.0,
+      "z": 15.5,
+      "radius": 1.891,
+      "minY": 2.665,
+      "maxY": 5.837
+    },
+    {
+      "id": "tree_trunk_Tree_13",
+      "kind": "cylinder",
+      "x": -43.0,
+      "z": -8.5,
+      "radius": 0.295,
+      "minY": -0.08,
+      "maxY": 2.752
+    },
+    {
+      "id": "tree_canopy_Tree_13",
+      "kind": "cylinder",
+      "x": -43.0,
+      "z": -8.5,
+      "radius": 1.829,
+      "minY": 2.575,
+      "maxY": 5.643
+    },
+    {
+      "id": "tree_trunk_Tree_14",
+      "kind": "cylinder",
+      "x": -33.5,
+      "z": -16.5,
+      "radius": 0.2625,
+      "minY": -0.08,
+      "maxY": 2.44
+    },
+    {
+      "id": "tree_canopy_Tree_14",
+      "kind": "cylinder",
+      "x": -33.5,
+      "z": -16.5,
+      "radius": 1.6275,
+      "minY": 2.2825,
+      "maxY": 5.0125
+    },
+    {
+      "id": "tree_trunk_Tree_15",
+      "kind": "cylinder",
+      "x": -28.5,
+      "z": -22.8,
+      "radius": 0.28,
+      "minY": -0.08,
+      "maxY": 2.608
+    },
+    {
+      "id": "tree_canopy_Tree_15",
+      "kind": "cylinder",
+      "x": -28.5,
+      "z": -22.8,
+      "radius": 1.736,
+      "minY": 2.44,
+      "maxY": 5.352
+    },
+    {
+      "id": "hedge_1",
+      "kind": "box",
+      "minX": -20.75,
+      "maxX": -11.25,
+      "minY": -0.08,
+      "maxY": 0.6,
+      "minZ": -26.675,
+      "maxZ": -25.725
+    },
+    {
+      "id": "hedge_2",
+      "kind": "box",
+      "minX": -8.75,
+      "maxX": 0.75,
+      "minY": -0.08,
+      "maxY": 0.6,
+      "minZ": -26.675,
+      "maxZ": -25.725
+    },
+    {
+      "id": "hedge_3",
+      "kind": "box",
+      "minX": 3.4,
+      "maxX": 9.6,
+      "minY": -0.08,
+      "maxY": 0.6,
+      "minZ": -26.675,
+      "maxZ": -25.725
+    },
+    {
+      "id": "hedge_4",
+      "kind": "box",
+      "minX": 18.0,
+      "maxX": 23.2,
+      "minY": -0.08,
+      "maxY": 0.6,
+      "minZ": -26.675,
+      "maxZ": -25.725
+    }
+  ]
+}
