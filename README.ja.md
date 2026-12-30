@@ -1,0 +1,325 @@
+<div align="center">
+
+<h1>DroneLite</h1>
+
+<p><strong>Web ベース 3D ドローン仮想シミュレーション・実習プラットフォーム</strong></p>
+
+<p>
+  <a href="./README.md">简体中文</a> ·
+  <a href="./README.en.md">English</a> ·
+  <strong>日本語</strong>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React 18" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Three.js-r160-000000?style=flat-square&logo=three.js&logoColor=white" alt="Three.js r160" />
+  <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 5" />
+  <img src="https://img.shields.io/badge/Express-4-303030?style=flat-square&logo=express&logoColor=white" alt="Express 4" />
+  <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 18+" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--Commercial-f59e0b?style=flat-square" alt="License: Non-Commercial" /></a>
+</p>
+
+<p>
+  <a href="#機能モジュール">機能モジュール</a> ·
+  <a href="#プレビュー">プレビュー</a> ·
+  <a href="#アーキテクチャと技術スタック">技術スタック</a> ·
+  <a href="#クイックスタート">クイックスタート</a> ·
+  <a href="#バックエンド-api-と設定">API</a> ·
+  <a href="#3d-アセットスクリプト">3D アセット</a> ·
+  <a href="#ロードマップroadmap">Roadmap</a> ·
+  <a href="#ライセンス">ライセンス</a>
+</p>
+
+<br />
+
+<img src="./frontend/public/images/bays/home.jpg" width="90%" alt="DroneLite 3D ハンガーと Quad X 教育用機体" />
+
+</div>
+
+<br />
+
+> **開いてすぐ使える**：ログイン、データベース、Docker 環境は不要です。トップページには 3D ハンガー展示と 3×3 ラボグリッドを備え、構造分解から飛行制御までの **5 つのコア実習モジュール** と、農薬散布・測量・ドローンサッカーの **3 つの産業応用シナリオ** を収録しています。
+
+---
+
+## 機能モジュール
+
+### コア実習モジュール
+
+| モジュール | ルート | 主な内容 |
+| :--- | :--- | :--- |
+| **構造理解** | `/structure` | クアッドコプター `Quad X` の 3D 分解表示とシステム階層理解（構造 / 動力 / 制御 / 電源） |
+| **回路配線** | `/circuit` | `React Flow` によるポート単位の配線操作、給電分配、信号経路チェック |
+| **組立実習** | `/assembly` | `dnd-kit` による 8 ステップ標準工程の組立、ステーション照合、品質検査フィードバック |
+| **故障診断** | `/fault` | 複数ドメインの故障ケース集、測定ポイント取得、根本原因推論の検証 |
+| **飛行シミュレーション** | `/flight` | 飛行前安全点検、モーターアーム、離陸、ホバリング、姿勢制御、着陸トレーニング |
+
+### 産業応用シナリオ（シナリオロビー `/scenarios`）
+
+| シナリオ | ルート | 主な内容 |
+| :--- | :--- | :--- |
+| **農薬散布シミュレーション** | `/scenarios/crop-protection` | 農地散布ルート計画と精密散布幅シミュレーション |
+| **ドローン測量** | `/scenarios/surveying` | オルソ画像（DOM）、5 方向斜め写真撮影、LiDAR 点群取得と GCP 精度レビュー |
+| **ドローンサッカー** | `/scenarios/drone-football` | FIDA Class 40 (D-40) / FAI F9A-A 3D ネットケージ対戦、オフサイドおよびペナルティルール模擬 |
+
+---
+
+## プレビュー
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="./frontend/public/images/bays/structure.jpg" width="100%" alt="構造理解" /><br />
+      <sub><b>構造理解</b> · <code>/structure</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./frontend/public/images/bays/circuit.jpg" width="100%" alt="回路配線" /><br />
+      <sub><b>回路配線</b> · <code>/circuit</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./frontend/public/images/bays/assembly.jpg" width="100%" alt="組立実習" /><br />
+      <sub><b>組立実習</b> · <code>/assembly</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./frontend/public/images/bays/fault.jpg" width="100%" alt="故障診断" /><br />
+      <sub><b>故障診断</b> · <code>/fault</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="./frontend/public/images/bays/flight_exam_field_preview.jpg" width="100%" alt="飛行シミュレーション" /><br />
+      <sub><b>飛行シミュレーション</b> · <code>/flight</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./frontend/public/images/bays/crop-protection.jpg" width="100%" alt="農薬散布シミュレーション" /><br />
+      <sub><b>農薬散布</b> · <code>/scenarios/crop-protection</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./frontend/public/images/bays/surveying.jpg" width="100%" alt="ドローン測量" /><br />
+      <sub><b>ドローン測量</b> · <code>/scenarios/surveying</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./frontend/public/images/bays/drone-football.jpg" width="100%" alt="ドローンサッカー" /><br />
+      <sub><b>ドローンサッカー</b> · <code>/scenarios/drone-football</code></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## アーキテクチャと技術スタック
+
+```mermaid
+flowchart LR
+  subgraph Assets["3D アセットパイプライン"]
+    B["Blender Python\n(script/blender/)"] -->|".glb & プレビュー"| P["frontend/public/\nmodels/ & images/"]
+  end
+  subgraph FE["フロントエンド (React 18 + Vite 5)"]
+    UI["実習ラボ / シナリオロビー\nThree.js · React Flow · dnd-kit"]
+    SIM["シミュレーション & ルールエンジン\n(3 産業シナリオはフロント単独動作)"]
+  end
+  subgraph BE["軽量読み取り専用 API (Express 4)"]
+    API["/api/dashboard\n/api/experiments\n/api/modules/:key"]
+    DATA["静的コースデータ\n(backend/src/content/)"]
+  end
+  P --> UI
+  UI <-->|"HTTP JSON (5 コアモジュール)"| API
+  DATA --> API
+  UI --- SIM
+```
+
+| レイヤー | 主な技術 |
+| :--- | :--- |
+| **フロントエンド** | React 18、TypeScript、Vite 5、Three.js / `@react-three/fiber` / `@react-three/drei`、`React Flow`、`dnd-kit`、Emotion、`@tanstack/react-query`、Vitest |
+| **バックエンド** | Express 4、TypeScript、Zod、Helmet、CORS、`express-rate-limit`、Vitest / Supertest |
+| **3D アセットパイプライン** | Blender Python（ヘッドレススクリプトで `.glb` モデルおよびプレビュー画像を生成・精修） |
+
+---
+
+## ディレクトリ構成
+
+```text
+DroneLite/
+├── backend/                  # Express 静的コースカタログ API（DB・認証なし）
+├── frontend/                 # React + Vite + Three.js フロントエンド & 静的 3D モデル
+│   ├── public/images/        # 3×3 ラボベイ・シナリオのプレビュー画像
+│   ├── public/models/        # GLB 3D モデルアセット
+│   └── src/                  # ページ、コンポーネント、シミュレーションエンジン、テスト
+├── script/                   # 開発起動停止スクリプト & Blender 生成スクリプト
+│   ├── dev.mjs               # 統一プロセス管理コア（start/restart/stop/status）
+│   ├── start-dev.*           # フロント・バック起動（.sh / .ps1 / .bat）
+│   ├── restart-dev.*         # 再起動（.sh / .ps1 / .bat）
+│   ├── stop-dev.*            # 管理対象プロセスの停止（.sh / .ps1 / .bat）
+│   ├── status-dev.*          # 稼働状況・ヘルスチェック確認（.sh / .ps1 / .bat）
+│   └── blender/              # Blender 3D モデル生成・精修スクリプト
+├── docs/
+│   └── design-standards.md   # 各コアモジュールの設計標準リファレンス
+├── LICENSE                   # 個人学習・非商用利用ライセンス
+├── README.md                 # 简体中文说明
+├── README.en.md              # English Documentation
+└── README.ja.md              # 日本語ドキュメント（現在）
+```
+
+---
+
+## 動作環境
+
+- **Node.js 18+** および **npm**（ローカル実行に Docker や PostgreSQL は不要）
+- **Blender**（任意：`.glb` 3D アセットを再生成・精修する場合のみ必要）
+
+---
+
+## クイックスタート
+
+### ワンクリックスクリプト（推奨）
+
+すべての開発スクリプトは `script/` に集約されており、macOS / Linux / Windows に対応しています。
+
+**macOS / Linux：**
+
+```bash
+./script/start-dev.sh     # 初回起動：.env 準備、必要に応じ依存インストール、FE/BE 起動
+./script/status-dev.sh    # プロセスおよびヘルスチェック状態の確認
+./script/restart-dev.sh   # フロント・バックエンドの再起動
+./script/stop-dev.sh      # スクリプト管理プロセスの停止
+```
+
+**Windows PowerShell（対応する `.bat` を直接ダブルクリックすることも可能）：**
+
+```powershell
+.\script\start-dev.ps1
+.\script\status-dev.ps1
+.\script\restart-dev.ps1
+.\script\stop-dev.ps1
+```
+
+**追加オプション：**
+
+```bash
+./script/start-dev.sh --install   # npm install を強制再実行
+node script/dev.mjs help          # 全コマンドのヘルプを表示
+```
+
+起動後のデフォルト URL：
+
+| サービス | デフォルトアドレス / 出力先 |
+| :--- | :--- |
+| **フロントエンド** | `http://localhost:5173` |
+| **バックエンド** | `http://localhost:3001` |
+| **ログ / PID 記録** | `.run/`（`.gitignore` で除外済み） |
+
+> Vite HMR と `tsx watch` によりソース変更は自動ホットリロードされるため、通常のコード修正時に手動再起動は不要です。
+
+<details>
+<summary><b>手動起動の手順（展開して表示）</b></summary>
+
+```bash
+# 1. バックエンド環境変数テンプレートをコピー
+cp backend/.env.example backend/.env
+
+# 2. バックエンドの依存関係インストールと起動
+cd backend && npm install && npm run dev
+
+# 3. 別ターミナルでフロントエンドの依存関係インストールと起動
+cd frontend && npm install && npm run dev
+```
+
+</details>
+
+---
+
+## バックエンド API と設定
+
+`backend/.env.example`（公開テンプレート変数のみ。ローカルの `backend/.env` は `.gitignore` で除外されているため、実環境設定はコミットしないでください）：
+
+```env
+PORT=3001
+CORS_ORIGIN=http://localhost:5173
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+```
+
+読み取り専用エンドポイント一覧：
+
+| メソッド | パス | 説明 |
+| :--- | :--- | :--- |
+| `GET` | `/health` | サービスヘルスチェック |
+| `GET` | `/ready` | サービスレディネスチェック |
+| `GET` | `/api/dashboard` | コア実習モジュール一覧 |
+| `GET` | `/api/experiments` | 実験リスト概要 |
+| `GET` | `/api/modules/:key` | 指定モジュール詳細（`structure` / `circuit` / `assembly` / `fault` / `flight`） |
+
+---
+
+## 3D アセットスクリプト
+
+`script/blender/` に 3D アセットの生成・精修スクリプトを収録しています：
+
+| スクリプト | 用途 |
+| :--- | :--- |
+| `build_drone_soccer_arena.py` | ドローンサッカー FIDA D-40 アリーナおよびボール機 `.glb` とプレビュー画像を生成 |
+| `build_flight_exam_field.py` | 飛行試験フィールド `.glb`、コライダーデータ、プレビュー画像を生成 |
+| `refine_surveying_environment.py` | 測量フィールド `.glb` の植生・盛土ディテールを精修 |
+
+実行例（`-- --inspect` を付けると `.gitignore` 対象の `outputs/` に出力）：
+
+```bash
+blender --background --python script/blender/build_drone_soccer_arena.py -- --inspect
+```
+
+> macOS で `blender` コマンドが正しく動作しない場合は、`/Applications/Blender.app/Contents/MacOS/Blender` を直接呼び出してください。
+
+---
+
+## 開発チェックとテスト
+
+```bash
+# フロントエンド
+cd frontend
+npm run type-check
+npm run lint
+npm run build
+npm test -- --run
+
+# バックエンド
+cd backend
+npm run type-check
+npm run lint
+npm run build
+npm test -- --run
+```
+
+コードフォーマットは `npm run lint:fix` および `npm run format` を使用できます。
+
+---
+
+## ロードマップ（Roadmap）
+
+現在のバージョンは「フロントエンド＋軽量読み取り専用バックエンド」構成を維持しており、バックエンドは 5 つのコア実習モジュール（`structure` / `circuit` / `assembly` / `fault` / `flight`）向けに静的コースカタログを提供するのみです。シナリオロビーと 3 つの産業シナリオはすでにフロントエンド単体で動作可能です。今後の計画は以下の通りです：
+
+- **アーキテクチャとデプロイ**
+  - 必要に応じてバックエンドを本格的な教育サービスへ拡張（永続化データベース、ユーザー・権限管理、実習履歴保存、課題配信、自動採点）；
+  - 「静的フロントエンド配信」オプションも維持：軽量デモ向けに `backend/src/content/` の静的コースデータをビルド時に組み込み、サーバーレスな静的ホスティングに対応。
+- **シミュレーションとシナリオ体験**
+  - 飛行試験フィールドの物理衝突、境界制約、採点フィードバックの継続的な改善；
+  - より精細な測量フィールド 3D アセット（`refine_surveying_environment.py`）の検証と切り替え；
+  - ドローンサッカー AI 戦術、競技ルール細部、リプレイ体験の深化。
+- **エンジニアリングと公開品質**
+  - `backend/package.json` に残る未使用の旧依存パッケージの整理；
+  - CI 自動チェック（`type-check` / `lint` / `build` / ユニットテスト）の追加；
+  - 主要 3D インタラクションフローに対するブラウザ E2E 回帰テストの充実。
+
+---
+
+## 関連ドキュメント
+
+- [docs/design-standards.md](./docs/design-standards.md)：`Quad X` 各実習モジュールの設計標準と技術選定根拠。
+
+## ライセンス
+
+本プロジェクトは [個人学習・非商用利用ライセンス](./LICENSE)（Copyright © 2026 ilioner, All Rights Reserved）の下で提供されています。著作権表示を保持することを条件に、個人学習・研究・非営利の教育利用が許可されます。書面による事前許可のない商用利用、転売、再配布、別ライセンスでの再公開は禁止されています。商用ライセンスについては GitHub Issues よりお問い合わせください。
+
+## リンク
+
+- [linux.do](https://linux.do/)
