@@ -183,6 +183,6 @@ npm test -- --run
 
 - [docs/design-standards.md](./docs/design-standards.md)：四轴 `Quad X` 各实训模块的设计标准与技术选型依据。
 
-## 致谢
+## 友情链接
 
-感谢 [linux.do](https://linux.do) 社区的支持！
+- [linux.do](https://linux.do/)
