@@ -176,12 +176,16 @@ npm test -- --run
   - 深化无人机足球 AI 对抗策略、赛事规则细节与回放体验。
 - **工程化与开源完善**：
   - 清理 `backend/package.json` 中历史遗留的未引用依赖；
-  - 补充 `LICENSE` 文件与 CI 自动化检查（`type-check` / `lint` / `build` / 单元测试）；
+  - 补充 CI 自动化检查（`type-check` / `lint` / `build` / 单元测试）；
   - 完善关键三维交互流程的浏览器端 E2E 回归验证。
 
 ## 相关文档
 
 - [docs/design-standards.md](./docs/design-standards.md)：四轴 `Quad X` 各实训模块的设计标准与技术选型依据。
+
+## 许可声明
+
+本项目采用[个人学习与非商业使用许可](./LICENSE)（Copyright © 2026 ilioner, All Rights Reserved）：允许保留版权声明用于个人学习、研究与非盈利教学演示；未经书面授权禁止商用、转售、二次分发或重签协议。如需商业授权，请通过 GitHub Issues 联系作者。
 
 ## 友情链接
 

@@ -1,0 +1,62 @@
+Copyright (c) 2026 ilioner. All Rights Reserved.
+
+DroneLite 个人学习与非商业使用许可声明（Non-Commercial Educational License）
+========================================================================
+
+本仓库中的源代码、文档、三维模型（.glb）、贴图及其他原创资源（以下简称“本软件”）
+归版权所有者 ilioner 所有，保留所有权利（All Rights Reserved）。
+
+一、允许的使用范围
+------------------
+在保留本版权声明及许可全文的前提下，您可以免费将本软件用于以下非商业用途：
+1. 个人学习、研究、技术交流与教学演示；
+2. 非盈利性质的课程实验、毕业设计或学术研究（请注明原项目来源与作者）。
+
+二、禁止的行为
+--------------
+未经版权所有者事先书面授权，不得将本软件或其修改/衍生版本用于任何以下行为：
+1. 任何形式的商业用途（包括但不限于商业产品集成、SaaS/私有化付费部署、付费课程、
+   收费培训、广告变现、外包交付或转售）；
+2. 将本软件或其核心原创资产（如三维模型、课程内容、仿真场景）作为独立作品打包分发、
+   冒充原创或重新以其他开源协议发布；
+3. 删除、篡改或隐藏本软件中的版权声明、作者署名或本许可声明。
+
+三、免责声明
+------------
+本软件按“现状”（AS IS）提供，不附带任何明示或默示的担保，包括但不限于适销性、
+特定用途适用性及不侵权担保。因使用本软件（含虚拟仿真结果）产生的任何直接或间接损失，
+版权所有者概不承担责任。
+
+四、商业授权与联系
+------------------
+如需商业使用授权、二次分发许可或合作洽谈，请通过本 GitHub 仓库 Issue 联系作者。
+
+------------------------------------------------------------------------
+
+English Summary
+---------------
+Copyright (c) 2026 ilioner. All Rights Reserved.
+
+Permission is granted to view, study, and run this software (including source
+code, documentation, 3D models, textures, and original assets) solely for
+personal learning, research, and non-commercial educational purposes, provided
+that this copyright notice and license text are retained in full and proper
+attribution to the original author and repository is given.
+
+Without prior written permission from the copyright holder, you may NOT:
+1. Use this software or any derivative work for any commercial purpose (including
+   commercial products, paid SaaS/hosting, paid courses/training, ad-monetized
+   deployments, client deliverables, or resale);
+2. Redistribute, repackage, or relicense this software or its original assets
+   as a standalone work or under another license;
+3. Remove, alter, or obscure this copyright notice or attribution.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+For commercial licensing inquiries, please contact the repository owner via
+GitHub Issues.
