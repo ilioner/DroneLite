@@ -83,6 +83,7 @@ export const routeTitles: Record<string, { title: string; subtitle: string }> = 
   '/scenarios/crop-protection': { title: '植保模拟', subtitle: '农田喷洒与覆盖作业' },
   '/scenarios/surveying': { title: '无人机测绘', subtitle: '倾斜摄影、激光雷达与像控精度' },
   '/scenarios/drone-football': { title: '无人机足球', subtitle: 'FIDA D-40 三维网笼对抗' },
+  '/exam': { title: '考证题库', subtitle: 'CAAC 执照理论与全真模考' },
 };
 
 export function getRouteMeta(pathname: string) {

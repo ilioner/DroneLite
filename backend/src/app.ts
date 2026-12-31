@@ -3,6 +3,7 @@ import express, { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { dashboard, experimentCatalog, moduleSnapshots } from './content/catalog.js';
+import { examBank, examSummary, filterExamQuestions } from './content/exam/index.js';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { requestLogger } from './middleware/requestLogger.js';
@@ -62,6 +63,39 @@ apiRouter.get('/experiments', (_req, res) => {
   res.json({
     success: true,
     data: experimentCatalog,
+  });
+});
+
+apiRouter.get('/exam/summary', (_req, res) => {
+  res.json({
+    success: true,
+    data: examSummary,
+  });
+});
+
+apiRouter.get('/exam', (req, res) => {
+  const bank = typeof req.query.bank === 'string' ? req.query.bank : undefined;
+  const category = typeof req.query.category === 'string' ? req.query.category : undefined;
+  const chapter = typeof req.query.chapter === 'string' ? req.query.chapter : undefined;
+  const q = typeof req.query.q === 'string' ? req.query.q : undefined;
+  const excludeLegacy = req.query.excludeLegacy === '1' || req.query.excludeLegacy === 'true';
+
+  if (!bank && !category && !chapter && !q && !excludeLegacy) {
+    res.json({
+      success: true,
+      data: examBank,
+    });
+    return;
+  }
+
+  const filtered = filterExamQuestions({ bank, category, chapter, excludeLegacy, q });
+  res.json({
+    success: true,
+    data: {
+      ...examSummary,
+      totalQuestions: filtered.length,
+      questions: filtered,
+    },
   });
 });
 

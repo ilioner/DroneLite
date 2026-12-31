@@ -14,6 +14,7 @@ import ScenariosPage from '@/pages/ScenariosPage';
 import CropProtectionPage from '@/pages/CropProtectionPage';
 import SurveyingPage from '@/pages/SurveyingPage';
 import DroneFootballPage from '@/pages/DroneFootballPage';
+import ExamPage from '@/pages/ExamPage';
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           <Route path="/scenarios/crop-protection" element={<CropProtectionPage />} />
           <Route path="/scenarios/surveying" element={<SurveyingPage />} />
           <Route path="/scenarios/drone-football" element={<DroneFootballPage />} />
+          <Route path="/exam" element={<ExamPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

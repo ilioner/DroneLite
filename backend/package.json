@@ -6,7 +6,7 @@
   "main": "dist/main.js",
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "build": "tsc",
+    "build": "tsc && node -e \"const fs=require('node:fs');fs.mkdirSync('dist/content/exam',{recursive:true});fs.copyFileSync('src/content/exam/caacCleanedBank.json','dist/content/exam/caacCleanedBank.json');\"",
     "start": "node dist/main.js",
     "test": "vitest",
     "test:ui": "vitest --ui",

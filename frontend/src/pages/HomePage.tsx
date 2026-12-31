@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import styled from '@emotion/styled';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Compass, Cube, ShieldWarning, SquaresFour } from '@phosphor-icons/react';
+import { ArrowRight, Compass, Cube, GraduationCap, ShieldWarning, SquaresFour } from '@phosphor-icons/react';
 import { moduleNavItems } from '@/components/Layout/navigation';
 import { HangarDroneCanvas } from '@/components/lobby/HangarDroneCanvas';
 import type { HangarFocusZone } from '@/components/lobby/hangarPresets';
@@ -376,6 +376,33 @@ const StepConnector = styled.span`
   }
 `;
 
+const ExamBanner = styled(GlassPanel)`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  border-color: rgba(34, 211, 238, 0.28);
+  background:
+    radial-gradient(circle at 8% 50%, rgba(34, 211, 238, 0.14), transparent 42%),
+    linear-gradient(135deg, rgba(10, 20, 35, 0.92) 0%, rgba(8, 15, 27, 0.9) 100%);
+`;
+
+const ExamBannerMeta = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 66ch;
+`;
+
+const ExamTagRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+`;
+
 const moduleZoneMap: Record<string, HangarFocusZone> = {
   structure: 'structure',
   circuit: 'circuit',
@@ -431,6 +458,10 @@ export default function HomePage() {
               开始实训
               <ArrowRight size={16} weight="bold" aria-hidden="true" />
             </LabButton>
+            <LabButton $variant="secondary" onClick={() => navigate('/exam')}>
+              <GraduationCap size={16} weight="duotone" aria-hidden="true" />
+              考证题库
+            </LabButton>
             <LabButton $variant="secondary" onClick={() => navigate('/scenarios')}>
               探索应用场景
             </LabButton>
@@ -441,6 +472,35 @@ export default function HomePage() {
           <HangarDroneCanvas focusZone={focusZone} />
         </HeroStage>
       </HangarHero>
+
+      <ExamBanner aria-labelledby="exam-banner-title">
+        <ExamBannerMeta>
+          <ExamTagRow>
+            <LabEyebrow>
+              <GraduationCap size={13} weight="duotone" aria-hidden="true" />
+              CAAC 考证
+            </LabEyebrow>
+            <HudPill $tone="emerald">2,655 题</HudPill>
+          </ExamTagRow>
+          <SectionTitle id="exam-banner-title">无人机考证题库</SectionTitle>
+          <SectionText style={{ marginTop: 0 }}>
+            理论 2,199 · 综合问答 456 · 4 级模考
+          </SectionText>
+        </ExamBannerMeta>
+
+        <HeroActions>
+          <LabButton onClick={() => navigate('/exam?tab=map')}>
+            备考地图
+            <ArrowRight size={15} weight="bold" aria-hidden="true" />
+          </LabButton>
+          <LabButton $variant="secondary" onClick={() => navigate('/exam?tab=mock')}>
+            全真模考
+          </LabButton>
+          <LabButton $variant="secondary" onClick={() => navigate('/exam?tab=mock&level=oral')}>
+            综合问答
+          </LabButton>
+        </HeroActions>
+      </ExamBanner>
 
       <GlassPanel>
         <PanelHeaderRow>

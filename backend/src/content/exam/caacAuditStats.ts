@@ -1,0 +1,35 @@
+import type { ExamAuditStats } from './types.js';
+
+export const CAAC_CLEAN_AUDIT_STATS: Omit<ExamAuditStats, 'handcraftedTotal'> = {
+  rawTotal: 4816,
+  cleanedImportedTotal: 2497,
+  dedupedCount: 2256,
+  conflictCount: 76,
+  rejectedTotal: 63,
+  rejectedReasons: {
+    missing_or_invalid_answer: 10,
+    depends_on_missing_image: 12,
+    invalid_option_count_or_dup: 27,
+    truncated_docx_options: 12,
+    stem_too_short: 1,
+    option_leaked_in_stem: 1,
+  },
+  bySource: {
+    '整理题库 · 第一章 无人机概述': 21,
+    '整理题库 · 第二章 空域与航图': 54,
+    '整理题库 · 第三章 飞行手册': 68,
+    '整理题库 · 第四章 法律法规': 84,
+    '整理题库 · 第五章 系统组成': 71,
+    '整理题库 · 第六章 任务规划': 52,
+    '整理题库 · 第七章 多旋翼综合': 204,
+    '整理题库 · 第八章 航空气象': 196,
+    '整理题库 · 第九章 飞行原理': 262,
+    '整理题库 · 第十章 起降操纵': 132,
+    '综合问答 · 机考题库': 305,
+    '整理题库 · 2025 修订版': 251,
+    '整理题库 · 飞手一点通汇总': 263,
+    '整理题库 · 1024 经典题库': 289,
+    '综合问答 · 191 口试题库': 151,
+    '补充题库 · 无人机测试': 94,
+  },
+};

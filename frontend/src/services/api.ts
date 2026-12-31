@@ -65,3 +65,11 @@ export function fetchDashboard(): Promise<DashboardPayload> {
 export function fetchModuleSnapshot(key: string): Promise<ModuleSnapshot> {
   return apiRequest<ModuleSnapshot>(`/api/modules/${key}`);
 }
+
+export function fetchExamSummary<T>(): Promise<T> {
+  return apiRequest<T>('/api/exam/summary');
+}
+
+export function fetchExamBank<T>(): Promise<T> {
+  return apiRequest<T>('/api/exam');
+}

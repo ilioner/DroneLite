@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefCallback, type RefObject } from 'react';
 import styled from '@emotion/styled';
-import { CornersIn, CornersOut, SquaresFour, Timer } from '@phosphor-icons/react';
+import { CornersIn, CornersOut, GraduationCap, SquaresFour, Timer } from '@phosphor-icons/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { IconButton, Inline } from '@/components/ui/primitives';
 import { getRouteMeta } from './navigation';
@@ -114,6 +114,37 @@ const NineGridTrigger = styled.button<{ $active: boolean }>`
 
   span {
     @media (max-width: 768px) {
+      display: none;
+    }
+  }
+`;
+
+const ExamNavButton = styled.button<{ $active: boolean }>`
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid ${({ $active }) => ($active ? 'rgba(34, 211, 238, 0.7)' : 'rgba(56, 189, 248, 0.28)')};
+  border-radius: 8px;
+  background: ${({ $active }) =>
+    $active
+      ? 'linear-gradient(135deg, rgba(34, 211, 238, 0.26), rgba(14, 116, 144, 0.38))'
+      : 'rgba(14, 24, 40, 0.86)'};
+  color: ${({ $active }) => ($active ? '#e0faff' : '#cbd5e1')};
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+
+  &:hover {
+    border-color: rgba(34, 211, 238, 0.68);
+    background: rgba(34, 211, 238, 0.16);
+    color: #f8fafc;
+  }
+
+  span {
+    @media (max-width: 600px) {
       display: none;
     }
   }
@@ -301,6 +332,19 @@ const Header = ({
       <TrainingSlot ref={trainingHeaderRef} $active={training} data-training-header-slot />
 
       <Toolbar gap={2}>
+        {!training ? (
+          <ExamNavButton
+            type="button"
+            $active={location.pathname === '/exam'}
+            onClick={() => navigate('/exam')}
+            aria-label="进入考证题库"
+            aria-current={location.pathname === '/exam' ? 'page' : undefined}
+            title="CAAC 无人机执照理论考证题库"
+          >
+            <GraduationCap size={17} weight="duotone" color="#22d3ee" aria-hidden="true" />
+            <span>考证题库</span>
+          </ExamNavButton>
+        ) : null}
         {training ? (
           <>
             <SessionClock aria-label="本次实训计时" title="实训计时">
