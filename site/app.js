@@ -3,6 +3,9 @@ const FALLBACK_TAG = 'v1.0.1';
 
 const I18N = {
   en: {
+    'meta.title': 'DroneLite — 3D Drone Simulation, Wiring, Flight Training & CAAC Exam App',
+    'meta.desc':
+      'DroneLite is a free cross-platform desktop app for 3D drone structure disassembly, circuit wiring, assembly, fault diagnosis, flight simulation, crop protection, aerial surveying, drone soccer, and CAAC exam preparation (2,655 questions). Available for macOS, Windows, and Linux.',
     'nav.modules': 'Modules',
     'nav.scenarios': 'Scenarios',
     'nav.exam': 'Exam Bank',
@@ -53,6 +56,9 @@ const I18N = {
     'footer.friend': 'Friend: linux.do',
   },
   zh: {
+    'meta.title': 'DroneLite — 三维无人机仿真、电路实训、飞行模拟与 CAAC 考证题库',
+    'meta.desc':
+      'DroneLite 是免费非商用的跨平台桌面端三维无人机实训平台，包含结构拆解、3D 电路接线、装配、排故、飞行仿真、植保/测绘/无人机足球场景及 2,655 题 CAAC 考证模考题库，支持 macOS、Windows 和 Linux。',
     'nav.modules': '实训模块',
     'nav.scenarios': '应用场景',
     'nav.exam': '考证题库',
@@ -103,6 +109,9 @@ const I18N = {
     'footer.friend': '友链：linux.do',
   },
   ja: {
+    'meta.title': 'DroneLite — 3D ドローン仮想シミュレーション・回路配線・飛行実習・試験対策',
+    'meta.desc':
+      'DroneLite は 3D 機体分解、回路配線、組立、故障診断、飛行シミュレーション、農薬散布・測量・ドローンサッカー、CAAC 学科試験問題集（2,655 問）を備えたオフラインデスクトップアプリです。macOS / Windows / Linux 対応。',
     'nav.modules': '実習モジュール',
     'nav.scenarios': '応用シナリオ',
     'nav.exam': '試験対策',
@@ -257,6 +266,14 @@ function applyLanguage(lang) {
   activeLang = lang;
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
   const dict = I18N[lang];
+
+  if (dict['meta.title']) {
+    document.title = dict['meta.title'];
+  }
+  const descEl = document.querySelector('meta[name="description"]');
+  if (descEl && dict['meta.desc']) {
+    descEl.setAttribute('content', dict['meta.desc']);
+  }
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
