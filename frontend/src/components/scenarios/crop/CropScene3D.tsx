@@ -2,6 +2,11 @@ import { Component, Suspense, useEffect, useMemo, useRef, type ComponentRef, typ
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Sky } from '@react-three/drei';
 import { ACESFilmicToneMapping, Vector3 } from 'three';
+import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
 import { StudioEnvironment } from '@/components/3d/StudioEnvironment';
 import { CropDroneModel } from './CropDroneModel';
 import { CropField } from './CropField';
@@ -190,13 +195,14 @@ class CropSceneErrorBoundary extends Component<
 }
 
 export function CropScene3D(props: CropScene3DProps) {
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
   const fallback = <Fallback state={props.state} doseGrid={props.doseGrid} route={props.route} />;
   if (!supportsWebGL()) return fallback;
 
   return (
     <CropSceneErrorBoundary fallback={fallback}>
       <div
-        style={{ width: '100%', height: '100%', minHeight: 460 }}
+        style={{ position: 'relative', width: '100%', height: '100%', minHeight: 460 }}
         aria-label="植保无人机三维作业场景"
       >
         <Canvas
@@ -239,7 +245,7 @@ export function CropScene3D(props: CropScene3DProps) {
             shadow-camera-bottom={-24}
             shadow-camera-far={75}
           />
-          <Suspense fallback={null}>
+          <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
             <CropField doseGrid={props.doseGrid} showHeatmap={props.showHeatmap} />
             <CropDroneModel state={props.state} />
           </Suspense>
@@ -257,6 +263,7 @@ export function CropScene3D(props: CropScene3DProps) {
             cameraResetSeq={props.cameraResetSeq}
           />
         </Canvas>
+        <SceneLoadingOverlay visible={sceneLoading} label="正在加载植保作业场景" tone="light" />
       </div>
     </CropSceneErrorBoundary>
   );

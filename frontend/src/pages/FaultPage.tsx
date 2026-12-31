@@ -32,6 +32,7 @@ import {
 } from '@/components/fault/simulation';
 import { ScenarioPicker } from '@/components/fault/ScenarioPicker';
 import { SystemDiagram2D } from '@/components/fault/SystemDiagram2D';
+import { SceneLoadingOverlay } from '@/components/3d/SceneLoadingOverlay';
 import { FaultSceneFallback } from '@/components/fault/FaultSceneFallback';
 import { MultimeterPanel } from '@/components/fault/MultimeterPanel';
 import {
@@ -726,7 +727,7 @@ export default function FaultPage() {
                     </div>
                   ) : null}
                   {view === 'scene' ? (
-                    <Suspense fallback={<LoadingState label="正在加载 3D 场景" />}>
+                    <Suspense fallback={<SceneLoadingOverlay overlay={false} label="正在加载 3D 排故工作台" tone="light" />}>
                       <FaultScene3D
                         course={course}
                         scenario={scenario}

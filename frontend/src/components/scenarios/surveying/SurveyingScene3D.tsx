@@ -21,6 +21,11 @@ import {
   ShaderMaterial,
   Vector3,
 } from 'three';
+import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
 import { StudioEnvironment } from '@/components/3d/StudioEnvironment';
 import {
   RTK_BASE_STATION,
@@ -624,6 +629,7 @@ export function SurveyingScene3D({
     [route.waypoints]
   );
   const [webglAvailable] = useState(supportsWebGL);
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
 
   if (!webglAvailable) {
     return <Fallback2D state={state} route={route} viewMode={viewMode} />;
@@ -631,6 +637,7 @@ export function SurveyingScene3D({
 
   return (
     <SceneBoundary fallback={<Fallback2D state={state} route={route} viewMode={viewMode} />}>
+      <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <Canvas
         shadows
         dpr={[1, 1.75]}
@@ -655,7 +662,7 @@ export function SurveyingScene3D({
         )}
 
         {viewMode === 'mission' ? (
-          <Suspense fallback={null}>
+          <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
             <SurveyingEnvironmentMesh />
             <SurveyingDroneActor state={state} />
           </Suspense>
@@ -683,6 +690,12 @@ export function SurveyingScene3D({
           cameraResetSeq={cameraResetSeq}
         />
       </Canvas>
+      <SceneLoadingOverlay
+        visible={viewMode === 'mission' && sceneLoading}
+        label="正在加载测绘作业场景"
+        tone="light"
+      />
+      </div>
     </SceneBoundary>
   );
 }

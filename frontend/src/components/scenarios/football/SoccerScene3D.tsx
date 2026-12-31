@@ -12,6 +12,11 @@ import {
   Object3D,
   Vector3,
 } from 'three';
+import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
 import { StudioEnvironment } from '@/components/3d/StudioEnvironment';
 import {
   ARENA_GLB_URL,
@@ -481,10 +486,12 @@ function SoccerWorld({
   state,
   stateRef,
   cameraMode,
+  onPendingChange,
 }: {
   state: SoccerState;
   stateRef: RefObject<SoccerState>;
   cameraMode: SoccerCameraMode;
+  onPendingChange: (delta: 1 | -1) => void;
 }) {
   return (
     <>
@@ -497,7 +504,7 @@ function SoccerWorld({
       <pointLight position={[0, 4.1, 0]} intensity={12} distance={16} color="#e2f2ff" />
       <StudioEnvironment preset="studio" />
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
         <ArenaMesh stateRef={stateRef} />
         {state.drones.map((drone) => (
           <SoccerDroneActor
@@ -527,6 +534,7 @@ export function SoccerScene3D({
   stateRef: RefObject<SoccerState>;
   cameraMode: SoccerCameraMode;
 }) {
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
   useEffect(() => {
     useGLTF.preload(ARENA_GLB_URL);
     useGLTF.preload(BLUE_BALL_GLB_URL);
@@ -537,14 +545,22 @@ export function SoccerScene3D({
 
   return (
     <SoccerErrorBoundary fallback={FallbackView}>
-      <Canvas
-        shadows
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.12 }}
-        camera={{ position: [-7.5, 4.6, 10.2], fov: 48, near: 0.1, far: 100 }}
-      >
-        <SoccerWorld state={state} stateRef={stateRef} cameraMode={cameraMode} />
-      </Canvas>
+      <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+        <Canvas
+          shadows
+          dpr={[1, 1.5]}
+          gl={{ antialias: true, toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.12 }}
+          camera={{ position: [-7.5, 4.6, 10.2], fov: 48, near: 0.1, far: 100 }}
+        >
+          <SoccerWorld
+            state={state}
+            stateRef={stateRef}
+            cameraMode={cameraMode}
+            onPendingChange={onPendingChange}
+          />
+        </Canvas>
+        <SceneLoadingOverlay visible={sceneLoading} label="正在加载无人机足球赛场" tone="dark" />
+      </div>
     </SoccerErrorBoundary>
   );
 }

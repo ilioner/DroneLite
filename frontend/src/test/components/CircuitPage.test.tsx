@@ -109,7 +109,8 @@ describe('CircuitPage', () => {
     renderPage();
 
     expect(await screen.findByRole('dialog', { name: '安全隔离检查' })).toBeInTheDocument();
-    expect(screen.getByLabelText('自由布线工作台接线画布')).toBeInTheDocument();
+    expect(screen.getByLabelText('自由布线工作台3D视图接线画布')).toBeInTheDocument();
+    expect(await screen.findByLabelText('可操作的3D电子工作台')).toBeInTheDocument();
     expect(screen.queryByText('先完成安全隔离')).not.toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: '电路连接训练阶段' })).not.toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: '电路训练进度' })).toHaveAttribute(
@@ -126,9 +127,10 @@ describe('CircuitPage', () => {
       'aria-valuenow',
       '20'
     );
+    expect(screen.getByRole('button', { name: /上电前检查/ })).toBeDisabled();
+    await user.click(screen.getByRole('tab', { name: '拓扑视图' }));
     expect(screen.getByRole('tab', { name: '主电' })).toBeEnabled();
     expect(screen.getByRole('tab', { name: '信号' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: /上电前检查/ })).toBeDisabled();
     await user.click(screen.getByRole('tab', { name: '信号' }));
     await user.click(screen.getByRole('tab', { name: '主电' }));
 
@@ -180,7 +182,7 @@ describe('CircuitPage', () => {
     const tasksButton = screen.getByRole('button', { name: '查看任务列表' });
     await user.click(tasksButton);
     expect(tasksButton).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByLabelText('自由布线工作台接线画布')).toBeInTheDocument();
+    expect(screen.getByLabelText('自由布线工作台3D视图接线画布')).toBeInTheDocument();
     await user.click(tasksButton);
 
     await waitFor(() => expect(tasksButton).toHaveFocus());
@@ -194,12 +196,16 @@ describe('CircuitPage', () => {
 
     const topologyButton = await screen.findByRole('tab', { name: '拓扑视图' });
     const twinButton = screen.getByRole('tab', { name: '仿真视图' });
-    expect(topologyButton).toHaveAttribute('aria-pressed', 'true');
+    const view3dButton = screen.getByRole('tab', { name: '3D视图' });
+    expect(view3dButton).toHaveAttribute('aria-pressed', 'true');
+    expect(topologyButton).toHaveAttribute('aria-pressed', 'false');
     expect(twinButton).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByLabelText('自由布线工作台接线画布')).toBeInTheDocument();
+    expect(screen.getByLabelText('自由布线工作台3D视图接线画布')).toBeInTheDocument();
 
     await user.click(screen.getByRole('checkbox', { name: /电池断开/ }));
     await user.click(screen.getByRole('button', { name: '确认安全状态并开始布线' }));
+    await user.click(topologyButton);
+    expect(screen.getByLabelText('自由布线工作台接线画布')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '端口选择接线' }));
     const connectorDialog = screen.getByRole('dialog', { name: '端口选择接线' });
     await user.selectOptions(
@@ -306,8 +312,7 @@ describe('CircuitPage', () => {
 
     await user.click(await screen.findByRole('checkbox', { name: /电池断开/ }));
     await user.click(screen.getByRole('button', { name: '确认安全状态并开始布线' }));
-    await user.click(screen.getByRole('tab', { name: '3D视图' }));
-    expect(screen.getByLabelText('可操作的3D电子工作台')).toBeInTheDocument();
+    expect(await screen.findByLabelText('可操作的3D电子工作台')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: '3D OUT +' }));
     await user.click(screen.getByRole('button', { name: '3D IN +' }));

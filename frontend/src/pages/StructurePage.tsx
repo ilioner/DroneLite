@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { ArrowsOut, BookOpenText, Check, Compass, Cube, CubeFocus, ListBullets, TreeStructure, X } from '@phosphor-icons/react';
+import { SceneLoadingOverlay } from '@/components/3d/SceneLoadingOverlay';
 import { Button, EmptyState, ErrorState, IconButton, Inline, LoadingState, Panel, Stack, StatusBadge } from '@/components/ui/primitives';
 import {
   FeedbackBanner,
@@ -672,7 +673,7 @@ export default function StructurePage() {
           </ModelHeader>
           <ModelStage ref={modelStageRef}>
             <SceneViewport>
-              <Suspense fallback={<LoadingState label="正在加载三维教学模型" />}>
+              <Suspense fallback={<SceneLoadingOverlay overlay={false} label="正在加载三维教学模型" tone="dark" />}>
                 <StructureScene3D
                   components={course.components}
                   selectedComponentId={selectedComponent.id}

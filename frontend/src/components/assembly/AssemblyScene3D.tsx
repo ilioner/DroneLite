@@ -14,6 +14,11 @@ import {
 } from '@phosphor-icons/react';
 import { ACESFilmicToneMapping, PerspectiveCamera, Vector3 } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
 import { StudioEnvironment } from '@/components/3d/StudioEnvironment';
 import { IconButton } from '@/components/ui/primitives';
 import { getAssemblyRenderItems, type Vector3Tuple } from './model';
@@ -303,6 +308,7 @@ export function AssemblyScene3D({
   const webgl = useMemo(supportsWebGL, []);
   const [exploded, setExploded] = useState(false);
   const [cameraPreset, setCameraPreset] = useState<WorkbenchCameraPreset>('bench');
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
   const [cameraPresetSeq, setCameraPresetSeq] = useState(0);
   const [draggingPart, setDraggingPart] = useState(false);
   const [draggingWire, setDraggingWire] = useState(false);
@@ -490,7 +496,7 @@ export function AssemblyScene3D({
         <pointLight position={[0, 4.2, -3.8]} intensity={0.55} color="#ffd99a" />
 
         {/* Blender-Sculpted Lab Workbench + Central Drone + Draggable Parts Tray + Hex Driver */}
-        <Suspense fallback={null}>
+        <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
           <WorkbenchEnvironment />
           <AssemblyModel
             installed={installed}
@@ -537,6 +543,7 @@ export function AssemblyScene3D({
           controlsRef={controls}
         />
       </Canvas>
+      <SceneLoadingOverlay visible={sceneLoading} label="正在加载装配工作台" tone="dark" />
     </Shell>
   );
 }

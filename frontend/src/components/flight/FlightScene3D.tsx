@@ -3,6 +3,11 @@ import styled from '@emotion/styled';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Line, Sky, useGLTF } from '@react-three/drei';
 import { ACESFilmicToneMapping, Mesh, Quaternion, Vector3 } from 'three';
+import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
 import { StudioEnvironment } from '@/components/3d/StudioEnvironment';
 import type { FlightCameraMode, FlightTrainingContent, Vector3Tuple } from './model';
 import type { FlightState } from './simulation';
@@ -14,6 +19,7 @@ const EXAM_FIELD_URL = '/models/flight/flight_exam_field.glb';
 const EXAM_FIELD_GROUND_OFFSET = 0;
 
 const Shell = styled.div`
+  position: relative;
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -130,6 +136,7 @@ function FlightWorld({
   cameraMode,
   content,
   motorOutputs,
+  onPendingChange,
 }: {
   stateRef: RefObject<FlightState>;
   state: FlightState;
@@ -137,6 +144,7 @@ function FlightWorld({
   cameraMode: FlightCameraMode;
   content: FlightTrainingContent;
   motorOutputs: readonly number[];
+  onPendingChange: (delta: 1 | -1) => void;
 }) {
   return (
     <>
@@ -168,7 +176,7 @@ function FlightWorld({
         shadow-camera-bottom={-24}
         shadow-camera-far={65}
       />
-      <Suspense fallback={null}>
+      <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
         <FlightExamField />
       </Suspense>
       <FlightTrainingMarkers content={content} />
@@ -187,7 +195,7 @@ function FlightWorld({
           raycast={() => null}
         />
       ) : null}
-      <Suspense fallback={null}>
+      <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
         <FlightDroneModel stateRef={stateRef} motorOutputs={motorOutputs} />
       </Suspense>
       <CameraRig stateRef={stateRef} mode={cameraMode} />
@@ -238,6 +246,7 @@ export function FlightScene3D({
   motorOutputs,
 }: FlightScene3DProps) {
   const webgl = useMemo(supportsWebGL, []);
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
   const unavailable = <SceneUnavailable>真实三维考场暂不可用</SceneUnavailable>;
   if (!webgl) return unavailable;
 
@@ -263,8 +272,10 @@ export function FlightScene3D({
             cameraMode={cameraMode}
             content={content}
             motorOutputs={motorOutputs}
+            onPendingChange={onPendingChange}
           />
         </Canvas>
+        <SceneLoadingOverlay visible={sceneLoading} label="正在加载实操飞行考场" tone="dark" />
       </Shell>
     </SceneErrorBoundary>
   );

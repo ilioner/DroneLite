@@ -22,6 +22,11 @@ import {
   Vector3,
 } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
 import { StudioEnvironment } from '@/components/3d/StudioEnvironment';
 import { Button, Inline } from '@/components/ui/primitives';
 import { PartRenderer } from '@/components/structure/scene/parts';
@@ -751,6 +756,7 @@ export function FaultScene3D({
 }) {
   const controls = useRef<OrbitControlsImpl>(null);
   const webgl = useMemo(supportsWebGL, []);
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
   const [cameraPreset, setCameraPreset] = useState<FaultCameraPreset>('bench');
   const [cameraSeq, setCameraSeq] = useState(0);
 
@@ -876,7 +882,7 @@ export function FaultScene3D({
         />
         <directionalLight position={[-5.5, 4.2, -3.5]} intensity={0.78} color="#b4d9ec" />
 
-        <Suspense fallback={null}>
+        <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
           <BlenderFaultBench />
           <TeachingAirframe>
             {hotspots.map((hotspot) => (
@@ -909,6 +915,7 @@ export function FaultScene3D({
 
         <FaultCameraRig preset={cameraPreset} presetSeq={cameraSeq} controlsRef={controls} />
       </Canvas>
+      <SceneLoadingOverlay visible={sceneLoading} label="正在加载 3D 排故工作台" tone="light" />
     </Shell>
   );
 }

@@ -71,6 +71,7 @@ import {
   Stack,
   StatusBadge,
 } from '@/components/ui/primitives';
+import { SceneLoadingOverlay } from '@/components/3d/SceneLoadingOverlay';
 import {
   FeedbackBanner,
   LabOverlayBackdrop,
@@ -3256,7 +3257,7 @@ function CircuitTraining({
     course.stages.find(({ id }) => id === 'final-inspection') ?? course.stages.at(-1)!;
   const [mode, setMode] = useState<CircuitMode>('safety');
   const [presentationMode, setPresentationMode] =
-    useState<CircuitPresentationMode>('topology');
+    useState<CircuitPresentationMode>('3d-view');
   // -1 表示“全部系统”，不聚焦任何子系统；>=0 时聚焦对应 group。
   const [activeGroupIndex, setActiveGroupIndex] = useState(-1);
   const [connectedRuleIds, setConnectedRuleIds] = useState<string[]>([]);
@@ -3657,7 +3658,7 @@ function CircuitTraining({
           aria-label={`${activeView.title}${presentationMode === 'digital-twin' ? '数字孪生仿真' : presentationMode === '3d-view' ? '3D视图' : ''}接线画布`}
         >
           {presentationMode === '3d-view' ? (
-            <Suspense fallback={<LoadingState label="正在加载 3D 视图…" />}>
+            <Suspense fallback={<SceneLoadingOverlay overlay={false} label="正在加载 3D 电路工作台" tone="light" />}>
               <Circuit3DView
                 components={Array.from(index.components.values())}
                 connections={Array.from(index.connections.values())}

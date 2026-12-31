@@ -5,6 +5,11 @@ import { ContactShadows, OrbitControls } from '@react-three/drei';
 import { ArrowCounterClockwise } from '@phosphor-icons/react';
 import { ACESFilmicToneMapping } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
 import { StudioEnvironment } from '@/components/3d/StudioEnvironment';
 import { IconButton, Inline } from '@/components/ui/primitives';
 import type { StructureComponentDefinition, StructureViewMode } from './model';
@@ -72,6 +77,7 @@ export function StructureScene3D(props: {
 }) {
   const controls = useRef<OrbitControlsImpl>(null);
   const webgl = useMemo(supportsWebGL, []);
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
   const [compactCamera, setCompactCamera] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches
   );
@@ -163,7 +169,7 @@ export function StructureScene3D(props: {
           resolution={512}
           frames={1}
         />
-        <Suspense fallback={null}>
+        <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
           <QuadXTeachingModel {...props} />
         </Suspense>
         <OrbitControls
@@ -177,6 +183,7 @@ export function StructureScene3D(props: {
           target={[0, 0.05, 0]}
         />
       </Canvas>
+      <SceneLoadingOverlay visible={sceneLoading} label="正在加载三维教学模型" tone="dark" />
     </Shell>
   );
 }

@@ -5,6 +5,11 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
+import {
   HANGAR_CAMERA_PRESETS,
   HANGAR_DRONE_GLB_URL,
   hasWebGLContext,
@@ -252,6 +257,7 @@ export interface HangarDroneCanvasProps {
 
 export function HangarDroneCanvas({ focusZone = 'overview', className }: HangarDroneCanvasProps) {
   const [webglReady, setWebglReady] = useState(false);
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
 
   useEffect(() => {
     setWebglReady(hasWebGLContext());
@@ -269,10 +275,11 @@ export function HangarDroneCanvas({ focusZone = 'overview', className }: HangarD
             camera={{ position: [4.2, 2.35, 4.4], fov: 36, near: 0.1, far: 60 }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
           >
-            <Suspense fallback={null}>
+            <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
               <HangarTurntable focusZone={focusZone} />
             </Suspense>
           </Canvas>
+          <SceneLoadingOverlay visible={webglReady && sceneLoading} label="正在加载三维机库" tone="dark" />
         </CanvasErrorBoundary>
       ) : (
         fallback

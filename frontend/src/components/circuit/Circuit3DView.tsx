@@ -26,6 +26,11 @@ import {
 } from '@phosphor-icons/react';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import {
+  SceneLoadingOverlay,
+  SceneSuspenseFallback,
+} from '@/components/3d/SceneLoadingOverlay';
+import { useSceneLoading } from '@/components/3d/useSceneLoading';
 import { StudioEnvironment } from '@/components/3d/StudioEnvironment';
 import type {
   CircuitComponent,
@@ -196,6 +201,7 @@ export function Circuit3DView({
   const { specs, positions, ports } = layout;
 
   const controlsRef = useRef<OrbitControlsImpl>(null);
+  const { loading: sceneLoading, onPendingChange } = useSceneLoading();
   const [cameraPreset, setCameraPreset] = useState<CircuitCameraPreset>('bench');
   const [cameraSeq, setCameraSeq] = useState(0);
   const [dragWire, setDragWire] = useState<DragWireState | null>(null);
@@ -315,7 +321,7 @@ export function Circuit3DView({
         />
         <directionalLight position={[-6.5, 5.2, -3.5]} intensity={0.82} color="#b4d9ec" />
 
-        <Suspense fallback={null}>
+        <Suspense fallback={<SceneSuspenseFallback onPendingChange={onPendingChange} />}>
           <BlenderLabBench />
           {components.map((component) => (
             <BlenderDevice
@@ -397,6 +403,7 @@ export function Circuit3DView({
           controlsRef={controlsRef}
         />
       </Canvas>
+      <SceneLoadingOverlay visible={sceneLoading} label="正在加载 3D 电路工作台" tone="light" />
     </Shell>
   );
 }
