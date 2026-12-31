@@ -18,11 +18,14 @@
   <img src="https://img.shields.io/badge/Three.js-r160-000000?style=flat-square&logo=three.js&logoColor=white" alt="Three.js r160" />
   <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 5" />
   <img src="https://img.shields.io/badge/Express-4-303030?style=flat-square&logo=express&logoColor=white" alt="Express 4" />
+  <img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
   <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 18+" />
+  <a href="https://github.com/ilioner/DroneLite/releases/latest"><img src="https://img.shields.io/github/v/release/ilioner/DroneLite?style=flat-square&color=22c55e" alt="Latest Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--Commercial-f59e0b?style=flat-square" alt="License: Non-Commercial" /></a>
 </p>
 
 <p>
+  <a href="#desktop-download">Download</a> ·
   <a href="#modules">Modules</a> ·
   <a href="#visual-preview">Visual Preview</a> ·
   <a href="#architecture--tech-stack">Tech Stack</a> ·
@@ -161,13 +164,18 @@ DroneLite/
 │   ├── public/images/        # 3×3 lab bay and scenario preview images
 │   ├── public/models/        # GLB 3D model assets
 │   └── src/                  # Pages, components, simulation engines, and tests
-├── script/                   # Dev lifecycle scripts and Blender asset generation scripts
+├── script/                   # Dev lifecycle, static API export, and Blender scripts
 │   ├── dev.mjs               # Unified process manager core (start/restart/stop/status)
+│   ├── build-desktop-frontend.mjs # Build backend content, export static API, and bundle frontend
+│   ├── export-static-api.mjs # Export read-only catalog & exam bank JSON for offline desktop builds
 │   ├── start-dev.*           # Start frontend & backend (.sh / .ps1 / .bat)
 │   ├── restart-dev.*         # Restart frontend & backend (.sh / .ps1 / .bat)
 │   ├── stop-dev.*            # Stop managed frontend & backend processes (.sh / .ps1 / .bat)
 │   ├── status-dev.*          # Check running status & health endpoints (.sh / .ps1 / .bat)
 │   └── blender/              # Blender 3D model generation & refinement scripts
+├── src-tauri/                # Rust + Tauri v2 desktop wrapper, config, and icons
+├── .github/workflows/
+│   └── release.yml           # Cross-platform desktop installer build & GitHub Release workflow
 ├── docs/
 │   └── design-standards.md   # Engineering design standards reference for core modules
 ├── LICENSE                   # Personal learning & non-commercial license
@@ -178,9 +186,33 @@ DroneLite/
 
 ---
 
+## Desktop Download
+
+Prebuilt offline desktop installers (powered by **Rust + Tauri v2**) are published on [GitHub Releases](https://github.com/ilioner/DroneLite/releases/latest) — no local Node.js runtime or separate backend process required.
+
+| Platform | Architecture | Installer (`v1.0.0`) | Size |
+| :--- | :--- | :--- | ---: |
+| **macOS** | Apple Silicon (M1–M4) | [DroneLite_1.0.0_aarch64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_aarch64.dmg) | 26.1 MB |
+| **macOS** | Intel | [DroneLite_1.0.0_x64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64.dmg) | 25.9 MB |
+| **Windows** | x64 (NSIS, recommended) | [DroneLite_1.0.0_x64-setup.exe](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64-setup.exe) | 24.8 MB |
+| **Windows** | x64 (MSI) | [DroneLite_1.0.0_x64_en-US.msi](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64_en-US.msi) | 25.7 MB |
+| **Linux** | x64 (`.deb`) | [DroneLite_1.0.0_amd64.deb](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.deb) | 25.9 MB |
+| **Linux** | x64 (`.rpm`) | [DroneLite-1.0.0-1.x86_64.rpm](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite-1.0.0-1.x86_64.rpm) | 25.9 MB |
+| **Linux** | x64 (`.AppImage`) | [DroneLite_1.0.0_amd64.AppImage](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.AppImage) | 100.5 MB |
+
+> **First-Launch Notes (Unsigned Builds)**
+> - **macOS**: If Gatekeeper blocks opening, right-click the app → **Open**, or run `xattr -cr /Applications/DroneLite.app`.
+> - **Windows**: If SmartScreen prompts, click **More info** → **Run anyway**.
+> - **Linux**: Install `.deb` via `sudo dpkg -i DroneLite_1.0.0_amd64.deb`, `.rpm` via `sudo rpm -i DroneLite-1.0.0-1.x86_64.rpm`, or run `.AppImage` after `chmod +x DroneLite_1.0.0_amd64.AppImage`.
+>
+> Always check [Releases](https://github.com/ilioner/DroneLite/releases/latest) for the newest version. Pushing a `v*` Git tag triggers `.github/workflows/release.yml` to build and publish all platforms automatically.
+
+---
+
 ## Requirements
 
 - **Node.js 18+** and **npm**
+- **Rust (`rustup`)** (optional, only required when building desktop installers locally via `npx @tauri-apps/cli@2 build`)
 - **Blender** (optional, only required when regenerating or refining `.glb` 3D assets)
 
 ---

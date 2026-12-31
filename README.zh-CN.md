@@ -18,11 +18,14 @@
   <img src="https://img.shields.io/badge/Three.js-r160-000000?style=flat-square&logo=three.js&logoColor=white" alt="Three.js r160" />
   <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 5" />
   <img src="https://img.shields.io/badge/Express-4-303030?style=flat-square&logo=express&logoColor=white" alt="Express 4" />
+  <img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
   <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 18+" />
+  <a href="https://github.com/ilioner/DroneLite/releases/latest"><img src="https://img.shields.io/github/v/release/ilioner/DroneLite?style=flat-square&color=22c55e" alt="Latest Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--Commercial-f59e0b?style=flat-square" alt="License: Non-Commercial" /></a>
 </p>
 
 <p>
+  <a href="#桌面端下载">桌面端下载</a> ·
   <a href="#功能模块">功能模块</a> ·
   <a href="#场景预览">场景预览</a> ·
   <a href="#架构与技术栈">架构与技术栈</a> ·
@@ -161,13 +164,18 @@ DroneLite/
 │   ├── public/images/        # 九宫格舱位与场景预览图
 │   ├── public/models/        # GLB 三维模型资产
 │   └── src/                  # 页面、组件、仿真引擎与测试
-├── script/                   # 开发启停脚本与 Blender 资产生成脚本
+├── script/                   # 开发启停、静态 API 导出与 Blender 资产脚本
 │   ├── dev.mjs               # 统一开发进程管理核心（start/restart/stop/status）
+│   ├── build-desktop-frontend.mjs # 构建后端数据、导出静态 API 并打包前端
+│   ├── export-static-api.mjs # 导出课程目录与题库只读 JSON 供桌面端离线使用
 │   ├── start-dev.*           # 启动前后端（.sh / .ps1 / .bat）
 │   ├── restart-dev.*         # 重启前后端（.sh / .ps1 / .bat）
 │   ├── stop-dev.*            # 停止由脚本管理的前后端进程（.sh / .ps1 / .bat）
 │   ├── status-dev.*          # 查看运行状态与健康检查（.sh / .ps1 / .bat）
 │   └── blender/              # Blender 三维模型生成与精修脚本
+├── src-tauri/                # Rust + Tauri v2 桌面端外壳、配置与多平台图标
+├── .github/workflows/
+│   └── release.yml           # 跨平台桌面安装包自动构建与 GitHub Release 发布工作流
 ├── docs/
 │   └── design-standards.md   # 各核心模块工程设计标准参考
 ├── LICENSE                   # 个人学习与非商业使用许可声明
@@ -178,9 +186,33 @@ DroneLite/
 
 ---
 
+## 桌面端下载
+
+基于 **Rust + Tauri v2** 构建的离线桌面安装包已发布至 [GitHub Releases](https://github.com/ilioner/DroneLite/releases/latest)，安装后双击即可使用，不需要本地配置 Node.js 或单独启动后端进程。
+
+| 平台 | 架构 | 安装包（`v1.0.0`） | 体积 |
+| :--- | :--- | :--- | ---: |
+| **macOS** | Apple Silicon（M1–M4） | [DroneLite_1.0.0_aarch64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_aarch64.dmg) | 26.1 MB |
+| **macOS** | Intel | [DroneLite_1.0.0_x64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64.dmg) | 25.9 MB |
+| **Windows** | x64（NSIS，推荐） | [DroneLite_1.0.0_x64-setup.exe](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64-setup.exe) | 24.8 MB |
+| **Windows** | x64（MSI） | [DroneLite_1.0.0_x64_en-US.msi](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64_en-US.msi) | 25.7 MB |
+| **Linux** | x64（`.deb`） | [DroneLite_1.0.0_amd64.deb](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.deb) | 25.9 MB |
+| **Linux** | x64（`.rpm`） | [DroneLite-1.0.0-1.x86_64.rpm](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite-1.0.0-1.x86_64.rpm) | 25.9 MB |
+| **Linux** | x64（`.AppImage`） | [DroneLite_1.0.0_amd64.AppImage](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.AppImage) | 100.5 MB |
+
+> **首次启动说明（未签名构建）**
+> - **macOS**：若提示无法验证开发者，可右键应用 → **打开**，或在终端执行 `xattr -cr /Applications/DroneLite.app`。
+> - **Windows**：若弹出 SmartScreen 提示，点击 **更多信息** → **仍要运行**。
+> - **Linux**：`.deb` 使用 `sudo dpkg -i DroneLite_1.0.0_amd64.deb` 安装，`.rpm` 使用 `sudo rpm -i DroneLite-1.0.0-1.x86_64.rpm` 安装，`.AppImage` 执行 `chmod +x DroneLite_1.0.0_amd64.AppImage` 后直接运行。
+>
+> 后续版本请前往 [Releases](https://github.com/ilioner/DroneLite/releases/latest) 获取；推送 `v*` Git 标签会自动触发 `.github/workflows/release.yml` 构建并发布三端安装包。
+
+---
+
 ## 环境要求
 
 - **Node.js 18+** 与 **npm**
+- **Rust（`rustup`）**（可选，仅在本地执行 `npx @tauri-apps/cli@2 build` 打包桌面端时需要）
 - **Blender**（可选，仅在重新生成或精修 `.glb` 三维资产时需要）
 
 ---

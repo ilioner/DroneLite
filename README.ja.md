@@ -18,11 +18,14 @@
   <img src="https://img.shields.io/badge/Three.js-r160-000000?style=flat-square&logo=three.js&logoColor=white" alt="Three.js r160" />
   <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 5" />
   <img src="https://img.shields.io/badge/Express-4-303030?style=flat-square&logo=express&logoColor=white" alt="Express 4" />
+  <img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
   <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 18+" />
+  <a href="https://github.com/ilioner/DroneLite/releases/latest"><img src="https://img.shields.io/github/v/release/ilioner/DroneLite?style=flat-square&color=22c55e" alt="Latest Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--Commercial-f59e0b?style=flat-square" alt="License: Non-Commercial" /></a>
 </p>
 
 <p>
+  <a href="#デスクトップ版ダウンロード">ダウンロード</a> ·
   <a href="#機能モジュール">機能モジュール</a> ·
   <a href="#プレビュー">プレビュー</a> ·
   <a href="#アーキテクチャと技術スタック">技術スタック</a> ·
@@ -161,13 +164,18 @@ DroneLite/
 │   ├── public/images/        # 3×3 ラボベイ・シナリオのプレビュー画像
 │   ├── public/models/        # GLB 3D モデルアセット
 │   └── src/                  # ページ、コンポーネント、シミュレーションエンジン、テスト
-├── script/                   # 開発起動停止スクリプト & Blender 生成スクリプト
+├── script/                   # 開発起動停止・静的 API 出力・Blender 生成スクリプト
 │   ├── dev.mjs               # 統一プロセス管理コア（start/restart/stop/status）
+│   ├── build-desktop-frontend.mjs # バックエンド出力・静的 API 生成・フロントビルド一括実行
+│   ├── export-static-api.mjs # デスクトップ版オフライン用の読み取り専用 JSON 出力
 │   ├── start-dev.*           # フロント・バック起動（.sh / .ps1 / .bat）
 │   ├── restart-dev.*         # 再起動（.sh / .ps1 / .bat）
 │   ├── stop-dev.*            # 管理対象プロセスの停止（.sh / .ps1 / .bat）
 │   ├── status-dev.*          # 稼働状況・ヘルスチェック確認（.sh / .ps1 / .bat）
 │   └── blender/              # Blender 3D モデル生成・精修スクリプト
+├── src-tauri/                # Rust + Tauri v2 デスクトップアプリ本体・設定・アイコン
+├── .github/workflows/
+│   └── release.yml           # マルチプラットフォームインストーラー自動ビルド・Release ワークフロー
 ├── docs/
 │   └── design-standards.md   # 各コアモジュールの設計標準リファレンス
 ├── LICENSE                   # 個人学習・非商用利用ライセンス
@@ -178,9 +186,33 @@ DroneLite/
 
 ---
 
+## デスクトップ版ダウンロード
+
+**Rust + Tauri v2** でビルドしたオフライン対応インストーラーを [GitHub Releases](https://github.com/ilioner/DroneLite/releases/latest) で配布しています。ローカルでの Node.js やバックエンドサーバー起動は不要です。
+
+| プラットフォーム | アーキテクチャ | インストーラー（`v1.0.0`） | サイズ |
+| :--- | :--- | :--- | ---: |
+| **macOS** | Apple Silicon（M1–M4） | [DroneLite_1.0.0_aarch64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_aarch64.dmg) | 26.1 MB |
+| **macOS** | Intel | [DroneLite_1.0.0_x64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64.dmg) | 25.9 MB |
+| **Windows** | x64（NSIS・推奨） | [DroneLite_1.0.0_x64-setup.exe](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64-setup.exe) | 24.8 MB |
+| **Windows** | x64（MSI） | [DroneLite_1.0.0_x64_en-US.msi](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64_en-US.msi) | 25.7 MB |
+| **Linux** | x64（`.deb`） | [DroneLite_1.0.0_amd64.deb](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.deb) | 25.9 MB |
+| **Linux** | x64（`.rpm`） | [DroneLite-1.0.0-1.x86_64.rpm](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite-1.0.0-1.x86_64.rpm) | 25.9 MB |
+| **Linux** | x64（`.AppImage`） | [DroneLite_1.0.0_amd64.AppImage](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.AppImage) | 100.5 MB |
+
+> **初回起動時の注意（未署名ビルド）**
+> - **macOS**：Gatekeeper の警告が出る場合は、アプリを右クリック → **開く**、または `xattr -cr /Applications/DroneLite.app` を実行してください。
+> - **Windows**：SmartScreen が表示された場合は、**詳細情報** → **実行** をクリックしてください。
+> - **Linux**：`.deb` は `sudo dpkg -i DroneLite_1.0.0_amd64.deb`、`.rpm` は `sudo rpm -i DroneLite-1.0.0-1.x86_64.rpm`、`.AppImage` は `chmod +x DroneLite_1.0.0_amd64.AppImage` 後に実行してください。
+>
+> 最新版は [Releases](https://github.com/ilioner/DroneLite/releases/latest) から確認できます。`v*` タグを push すると `.github/workflows/release.yml` が全プラットフォーム向けに自動ビルド・公開します。
+
+---
+
 ## 動作環境
 
 - **Node.js 18+** および **npm**
+- **Rust（`rustup`）**（任意：ローカルで `npx @tauri-apps/cli@2 build` を実行する場合のみ必要）
 - **Blender**（任意：`.glb` 3D アセットを再生成・精修する場合のみ必要）
 
 ---
