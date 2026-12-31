@@ -1,6 +1,6 @@
 [package]
 name = "drone-lite"
-version = "1.0.0"
+version = "1.0.1"
 description = "DroneLite 3D Virtual Simulation & Training Platform"
 authors = ["ilioner"]
 edition = "2021"

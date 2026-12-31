@@ -1,6 +1,6 @@
 {
   "name": "drone-lite-sim-backend",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DroneLite Simulation - 教育级无人机轻量级仿真系统 - 后端服务",
   "type": "module",
   "main": "dist/main.js",
