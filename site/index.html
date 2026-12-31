@@ -4,87 +4,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DroneLite — 3D Drone Simulation, Wiring, Flight Training &amp; CAAC Exam App</title>
-    <meta
-      name="description"
-      content="DroneLite is a free cross-platform desktop app for 3D drone structure disassembly, circuit wiring, assembly, fault diagnosis, flight simulation, crop protection, aerial surveying, drone soccer, and CAAC exam preparation (2,655 questions). Available for macOS, Windows, and Linux."
-    />
-    <meta
-      name="keywords"
-      content="DroneLite, drone simulator, 3D drone simulation, UAV training, quadcopter disassembly, flight simulation, drone soccer, crop protection drone, aerial surveying LiDAR, CAAC exam bank, 无人机仿真, 无人机实训, 无人机考证题库, ドローンシミュレーター"
-    />
+    <meta name="description" content="DroneLite is a free cross-platform desktop app for 3D drone structure disassembly, circuit wiring, assembly, fault diagnosis, flight simulation, crop protection, aerial surveying, drone soccer, and CAAC exam preparation (2,655 questions). Available for macOS, Windows, and Linux." />
+    <meta name="keywords" content="DroneLite, drone simulator, 3D drone simulation, UAV training, quadcopter disassembly, circuit wiring 3D, flight simulation, drone soccer, crop protection drone, aerial surveying LiDAR, CAAC exam bank, Tauri desktop" />
     <meta name="author" content="ilioner" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#071019" />
     <meta name="apple-mobile-web-app-title" content="DroneLite" />
     <link rel="canonical" href="https://dronelite.pages.dev/" />
-    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
-    <link rel="apple-touch-icon" href="./assets/logo.svg" />
+    <link rel="alternate" hreflang="en" href="https://dronelite.pages.dev/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://dronelite.pages.dev/zh/" />
+    <link rel="alternate" hreflang="ja" href="https://dronelite.pages.dev/ja/" />
+    <link rel="alternate" hreflang="x-default" href="https://dronelite.pages.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="apple-touch-icon" href="/assets/icon-256.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DroneLite" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:url" content="https://dronelite.pages.dev/" />
     <meta property="og:title" content="DroneLite — 3D Drone Simulation &amp; Training Platform" />
-    <meta
-      property="og:description"
-      content="Five core 3D training bays, three industry scenarios, and a 2,655-question CAAC exam bank. Free offline desktop installers for macOS, Windows, and Linux."
-    />
-    <meta property="og:image" content="https://dronelite.pages.dev/assets/home.jpg" />
-    <meta property="og:image:width" content="768" />
-    <meta property="og:image:height" content="432" />
-    <meta property="og:image:alt" content="DroneLite 3D Quad X teaching drone inside hangar" />
+    <meta property="og:description" content="Five core 3D training bays, three industry scenarios, and a 2,655-question CAAC exam bank. Free offline desktop installers for macOS, Windows, and Linux." />
+    <meta property="og:image" content="https://dronelite.pages.dev/assets/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DroneLite 3D Quad X simulation platform preview for macOS, Windows, and Linux" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="DroneLite — 3D Drone Simulation &amp; Training Platform" />
-    <meta
-      name="twitter:description"
-      content="Offline 3D drone simulation, circuit wiring, flight training, industry scenarios, and CAAC exam prep for macOS, Windows, and Linux."
-    />
-    <meta name="twitter:image" content="https://dronelite.pages.dev/assets/home.jpg" />
+    <meta name="twitter:description" content="Five core 3D training bays, three industry scenarios, and a 2,655-question CAAC exam bank. Free offline desktop installers for macOS, Windows, and Linux." />
+    <meta name="twitter:image" content="https://dronelite.pages.dev/assets/og-preview.jpg" />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "DroneLite",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "macOS, Windows, Linux",
-        "softwareVersion": "1.0.1",
-        "description": "Offline cross-platform desktop platform for 3D drone structure disassembly, circuit wiring, assembly, fault diagnosis, flight simulation, industry scenarios, and CAAC exam preparation.",
-        "url": "https://dronelite.pages.dev/",
-        "downloadUrl": "https://github.com/ilioner/DroneLite/releases/latest",
-        "screenshot": "https://dronelite.pages.dev/assets/home.jpg",
-        "license": "https://github.com/ilioner/DroneLite/blob/main/LICENSE",
-        "author": {
-          "@type": "Person",
-          "name": "ilioner",
-          "url": "https://github.com/ilioner"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      }
-    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dronelite.pages.dev/#website","url":"https://dronelite.pages.dev/","name":"DroneLite","inLanguage":["en","zh-CN","ja"]},{"@type":"SoftwareApplication","@id":"https://dronelite.pages.dev/#software","name":"DroneLite","applicationCategory":"EducationalApplication","operatingSystem":"macOS, Windows, Linux","softwareVersion":"1.0.1","inLanguage":"en","description":"DroneLite is a free cross-platform desktop app for 3D drone structure disassembly, circuit wiring, assembly, fault diagnosis, flight simulation, crop protection, aerial surveying, drone soccer, and CAAC exam preparation (2,655 questions). Available for macOS, Windows, and Linux.","url":"https://dronelite.pages.dev/","downloadUrl":"https://github.com/ilioner/DroneLite/releases/latest","codeRepository":"https://github.com/ilioner/DroneLite","screenshot":"https://dronelite.pages.dev/assets/og-preview.jpg","license":"https://github.com/ilioner/DroneLite/blob/main/LICENSE","featureList":["3D Quad X Structure Disassembly","Interactive 3D Circuit Wiring & Soldering Workbench","Guided 3D Drone Assembly Training","Virtual Multimeter Fault Diagnosis","Flight Simulation Training Field","Crop Protection, Aerial Surveying & Drone Soccer Scenarios","2,655-Question CAAC Exam Bank & CBT Mock Exams","Offline Desktop App for macOS, Windows & Linux"],"author":{"@type":"Person","name":"ilioner","url":"https://github.com/ilioner"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which operating systems does DroneLite support?","acceptedAnswer":{"@type":"Answer","text":"DroneLite provides prebuilt desktop installers for macOS (Apple Silicon and Intel .dmg), Windows x64 (NSIS .exe and .msi), and Linux x64 (.deb, .rpm, and .AppImage)."}},{"@type":"Question","name":"Does DroneLite run completely offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The desktop installer bundles all 3D models, training courses, and the 2,655-question exam bank locally as static assets, so no internet connection or local server setup is required."}},{"@type":"Question","name":"Is DroneLite free to use?","acceptedAnswer":{"@type":"Answer","text":"DroneLite is free for personal learning, research, and non-commercial educational teaching under its Non-Commercial Educational License. Commercial use or redistribution requires prior written permission."}},{"@type":"Question","name":"Is the CAAC exam bank official?","acceptedAnswer":{"@type":"Answer","text":"No. It contains 2,497 cleaned and deduplicated study questions plus 158 original 2024 regulation questions for teaching and self-testing; it is not an official closed CAAC exam bank."}},{"@type":"Question","name":"Why do macOS or Windows show a warning on first launch?","acceptedAnswer":{"@type":"Answer","text":"The community installers are currently unsigned. On macOS, right-click the app and choose Open (or run xattr -cr /Applications/DroneLite.app). On Windows, click More info and Run anyway."}}]}]}</script>
 
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="#top" aria-label="DroneLite home">
-          <img src="./assets/logo.svg" alt="" width="30" height="30" />
+          <img src="/assets/logo.svg" alt="" width="30" height="30" />
           <span>DroneLite</span>
         </a>
 
         <nav class="header-nav" aria-label="Primary">
-          <a href="#modules" data-i18n="nav.modules">Modules</a>
-          <a href="#scenarios" data-i18n="nav.scenarios">Scenarios</a>
-          <a href="#exam" data-i18n="nav.exam">Exam Bank</a>
-          <a href="#download" data-i18n="nav.download">Download</a>
+          <a href="#modules">Modules</a>
+          <a href="#scenarios">Scenarios</a>
+          <a href="#exam">Exam Bank</a>
+          <a href="#download">Download</a>
         </nav>
 
         <div class="header-actions">
@@ -102,11 +73,11 @@
             <span class="header-github-stars" id="headerRepoStars" hidden></span>
           </a>
 
-          <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" data-lang="en" class="is-active">EN</button>
-            <button type="button" data-lang="zh">中文</button>
-            <button type="button" data-lang="ja">日本語</button>
-          </div>
+          <nav class="lang-switch" aria-label="Language">
+            <a href="/" hreflang="en" class="is-active" aria-current="page">EN</a>
+            <a href="/zh/" hreflang="zh-CN">中文</a>
+            <a href="/ja/" hreflang="ja">日本語</a>
+          </nav>
         </div>
       </div>
     </header>
@@ -115,10 +86,10 @@
       <section class="hero" aria-label="DroneLite">
         <div class="hero-media" id="heroMedia">
           <img
-            src="./assets/home.jpg"
+            src="/assets/home.jpg"
             alt="DroneLite 3D Quad X teaching drone inside hangar"
-            width="1280"
-            height="720"
+            width="768"
+            height="432"
             fetchpriority="high"
           />
           <div class="hero-scrim" aria-hidden="true"></div>
@@ -127,22 +98,17 @@
         <div class="hero-content">
           <p class="hero-eyebrow hero-enter" id="heroVersion">v1.0.1 · macOS · Windows · Linux</p>
           <h1 class="hero-title hero-enter">DroneLite</h1>
-          <p class="hero-lead hero-enter" data-i18n="hero.lead">
-            3D drone structure, circuit wiring, assembly, fault diagnosis, flight simulation, and CAAC exam prep in one offline desktop app.
-          </p>
+          <p class="hero-lead hero-enter">3D drone structure, circuit wiring, assembly, fault diagnosis, flight simulation, and CAAC exam prep in one offline desktop app.</p>
           <div class="hero-actions hero-enter">
             <a class="btn-primary" id="heroDownloadBtn" href="#download">
-              <span id="heroDownloadText" data-i18n="hero.cta">Download Desktop App</span>
+              <span id="heroDownloadText">Download Desktop App</span>
             </a>
             <a
               class="btn-link"
               href="https://github.com/ilioner/DroneLite"
               target="_blank"
               rel="noopener noreferrer"
-              data-i18n="hero.github"
-            >
-              View on GitHub ↗
-            </a>
+            >View on GitHub ↗</a>
           </div>
         </div>
       </section>
@@ -151,75 +117,63 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-index">01</span>
-            <h2 data-i18n="modules.title">Five Core Training Bays</h2>
-            <p data-i18n="modules.sub">
-              Structured end-to-end lab workflow built with Three.js and React Flow.
-            </p>
+            <h2>Five Core Training Bays</h2>
+            <p>Structured end-to-end lab workflow built with Three.js and React Flow.</p>
           </div>
 
           <div class="bays-grid">
             <article class="bay-item bay-item--wide reveal">
               <div class="bay-frame">
-                <img src="./assets/flight_exam_field_preview.jpg" alt="Flight simulation training field" loading="lazy" />
+                <img src="/assets/flight_exam_field_preview.jpg" alt="3D flight simulation training field" loading="lazy" />
               </div>
               <div class="bay-meta">
                 <span class="bay-code">BAY-05</span>
-                <h3 data-i18n="bay.flight.title">Flight Simulation</h3>
-                <p data-i18n="bay.flight.desc">
-                  Arming checks, hover lock, figure-eight course, collision boundaries, and multi-camera flight field.
-                </p>
+                <h3>Flight Simulation</h3>
+                <p>Arming checks, hover lock, figure-eight course, collision boundaries, and multi-camera flight field.</p>
               </div>
             </article>
 
             <article class="bay-item reveal">
               <div class="bay-frame">
-                <img src="./assets/structure.jpg" alt="Quad X 3D structure exploded view" loading="lazy" />
+                <img src="/assets/structure.jpg" alt="Quad X 3D structure exploded disassembly" loading="lazy" />
               </div>
               <div class="bay-meta">
                 <span class="bay-code">BAY-01</span>
-                <h3 data-i18n="bay.structure.title">Structure</h3>
-                <p data-i18n="bay.structure.desc">
-                  Exploded Quad X disassembly across frame, propulsion, control, and power subsystems.
-                </p>
+                <h3>Structure</h3>
+                <p>Exploded Quad X disassembly across frame, propulsion, control, and power subsystems.</p>
               </div>
             </article>
 
             <article class="bay-item reveal">
               <div class="bay-frame">
-                <img src="./assets/circuit.jpg" alt="3D circuit wiring and soldering workbench" loading="lazy" />
+                <img src="/assets/circuit.jpg" alt="3D circuit wiring and soldering workbench" loading="lazy" />
               </div>
               <div class="bay-meta">
                 <span class="bay-code">BAY-02</span>
-                <h3 data-i18n="bay.circuit.title">Circuit Wiring</h3>
-                <p data-i18n="bay.circuit.desc">
-                  Defaults to interactive 3D soldering bench with polarity validation, topology, and digital-twin modes.
-                </p>
+                <h3>Circuit Wiring</h3>
+                <p>Defaults to interactive 3D soldering bench with polarity validation, topology, and digital-twin modes.</p>
               </div>
             </article>
 
             <article class="bay-item reveal">
               <div class="bay-frame">
-                <img src="./assets/assembly.jpg" alt="3D drone assembly workbench" loading="lazy" />
+                <img src="/assets/assembly.jpg" alt="3D drone assembly workbench" loading="lazy" />
               </div>
               <div class="bay-meta">
                 <span class="bay-code">BAY-03</span>
-                <h3 data-i18n="bay.assembly.title">Assembly</h3>
-                <p data-i18n="bay.assembly.desc">
-                  Step-by-step installation order, animated screwdriver fastening, and wire harness routing.
-                </p>
+                <h3>Assembly</h3>
+                <p>Step-by-step installation order, animated screwdriver fastening, and wire harness routing.</p>
               </div>
             </article>
 
             <article class="bay-item reveal">
               <div class="bay-frame">
-                <img src="./assets/fault.jpg" alt="3D fault diagnosis workbench with multimeter" loading="lazy" />
+                <img src="/assets/fault.jpg" alt="3D fault diagnosis workbench with multimeter" loading="lazy" />
               </div>
               <div class="bay-meta">
                 <span class="bay-code">BAY-04</span>
-                <h3 data-i18n="bay.fault.title">Fault Diagnosis</h3>
-                <p data-i18n="bay.fault.desc">
-                  Measure test points with virtual probes, isolate root causes, and verify repairs.
-                </p>
+                <h3>Fault Diagnosis</h3>
+                <p>Measure test points with virtual probes, isolate root causes, and verify repairs.</p>
               </div>
             </article>
           </div>
@@ -230,49 +184,41 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-index">02</span>
-            <h2 data-i18n="scenarios.title">Industry Scenarios</h2>
-            <p data-i18n="scenarios.sub">
-              Instant field simulations with zero assignment setup.
-            </p>
+            <h2>Industry Scenarios</h2>
+            <p>Instant field simulations with zero assignment setup.</p>
           </div>
 
           <div class="scenario-list">
             <article class="scenario-row reveal">
               <div class="scenario-media">
-                <img src="./assets/crop-protection.jpg" alt="Crop protection drone spraying simulation" loading="lazy" />
+                <img src="/assets/crop-protection.jpg" alt="Crop protection drone spraying simulation" loading="lazy" />
               </div>
               <div class="scenario-copy">
                 <span class="bay-code">SIM-01</span>
-                <h3 data-i18n="scn.crop.title">Crop Protection</h3>
-                <p data-i18n="scn.crop.desc">
-                  Swath spray coverage heatmap, T50 agricultural airframe, and resume-point SOP practice.
-                </p>
+                <h3>Crop Protection</h3>
+                <p>Swath spray coverage heatmap, T50 agricultural airframe, and resume-point SOP practice.</p>
               </div>
             </article>
 
             <article class="scenario-row reveal">
               <div class="scenario-media">
-                <img src="./assets/surveying.jpg" alt="Aerial surveying LiDAR and photogrammetry scene" loading="lazy" />
+                <img src="/assets/surveying.jpg" alt="Aerial surveying LiDAR and photogrammetry scene" loading="lazy" />
               </div>
               <div class="scenario-copy">
                 <span class="bay-code">SIM-02</span>
-                <h3 data-i18n="scn.survey.title">Aerial Surveying</h3>
-                <p data-i18n="scn.survey.desc">
-                  Oblique photogrammetry and LiDAR routes, RTK fixed status, GCP markers, and live elevation point cloud.
-                </p>
+                <h3>Aerial Surveying</h3>
+                <p>Oblique photogrammetry and LiDAR routes, RTK fixed status, GCP markers, and live elevation point cloud.</p>
               </div>
             </article>
 
             <article class="scenario-row reveal">
               <div class="scenario-media">
-                <img src="./assets/drone-football.jpg" alt="FIDA D-40 drone soccer netted arena" loading="lazy" />
+                <img src="/assets/drone-football.jpg" alt="FIDA D-40 drone soccer netted arena" loading="lazy" />
               </div>
               <div class="scenario-copy">
                 <span class="bay-code">SIM-03</span>
-                <h3 data-i18n="scn.soccer.title">Drone Soccer</h3>
-                <p data-i18n="scn.soccer.desc">
-                  16×7×4.5m netted arena, 3v3 / 5v5 matches, offside clear rule, penalty timer, and four camera views.
-                </p>
+                <h3>Drone Soccer</h3>
+                <p>16×7×4.5m netted arena, 3v3 / 5v5 matches, offside clear rule, penalty timer, and four camera views.</p>
               </div>
             </article>
           </div>
@@ -284,26 +230,24 @@
           <div class="exam-band reveal">
             <div class="exam-head">
               <span class="section-index">03</span>
-              <h2 data-i18n="exam.title">CAAC Exam Bank &amp; Mock CBT</h2>
-              <p data-i18n="exam.desc">
-                Built-in offline study roadmap, chapter drills, timed mock exams, mistake notebook, and instant keyword lookup. Cleaned for self-testing; not an official closed bank.
-              </p>
+              <h2>CAAC Exam Bank & Mock CBT</h2>
+              <p>Built-in offline study roadmap, chapter drills, timed mock exams, mistake notebook, and instant keyword lookup. Cleaned for self-testing; not an official closed bank.</p>
             </div>
             <dl class="exam-metrics">
               <div>
-                <dt data-i18n="exam.m1">Questions</dt>
+                <dt>Questions</dt>
                 <dd>2,655</dd>
               </div>
               <div>
-                <dt data-i18n="exam.m2">Chapters</dt>
+                <dt>Chapters</dt>
                 <dd>12</dd>
               </div>
               <div>
-                <dt data-i18n="exam.m3">Exam Blueprints</dt>
+                <dt>Exam Blueprints</dt>
                 <dd>4</dd>
               </div>
               <div>
-                <dt data-i18n="exam.m4">Standalone Oral Q&amp;A</dt>
+                <dt>Standalone Oral Q&A</dt>
                 <dd>456</dd>
               </div>
             </dl>
@@ -315,35 +259,70 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-index">04</span>
-            <h2 data-i18n="dl.title">Download DroneLite</h2>
-            <p id="releaseSubtitle" data-i18n="dl.sub">
-              Built with Rust + Tauri v2. Runs fully offline with no local runtime setup.
-            </p>
+            <h2>Download DroneLite</h2>
+            <p id="releaseSubtitle">Built with Rust + Tauri v2. Runs fully offline with no local runtime setup.</p>
           </div>
 
           <div class="release-table reveal" role="table" aria-label="Desktop installers">
             <div class="release-row release-row--head" role="row">
-              <span role="columnheader" data-i18n="dl.col.platform">Platform</span>
-              <span role="columnheader" data-i18n="dl.col.arch">Format / Arch</span>
-              <span role="columnheader" data-i18n="dl.col.size">Size</span>
-              <span role="columnheader" data-i18n="dl.col.file">Installer</span>
+              <span role="columnheader">Platform</span>
+              <span role="columnheader">Format / Arch</span>
+              <span role="columnheader">Size</span>
+              <span role="columnheader">Installer</span>
             </div>
-            <div id="releaseRows"></div>
+            <div id="releaseRows">
+              <div class="release-row" role="row">
+                <span role="cell">macOS</span>
+                <span role="cell">Apple Silicon (.dmg)</span>
+                <span class="release-size" role="cell">26.0 MB</span>
+                <a class="release-link" role="cell" href="https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_aarch64.dmg" target="_blank" rel="noopener noreferrer">DroneLite_1.0.1_aarch64.dmg ↓</a>
+              </div>
+              <div class="release-row" role="row">
+                <span role="cell">macOS</span>
+                <span role="cell">Intel (.dmg)</span>
+                <span class="release-size" role="cell">25.9 MB</span>
+                <a class="release-link" role="cell" href="https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64.dmg" target="_blank" rel="noopener noreferrer">DroneLite_1.0.1_x64.dmg ↓</a>
+              </div>
+              <div class="release-row" role="row">
+                <span role="cell">Windows</span>
+                <span role="cell">x64 NSIS (.exe)</span>
+                <span class="release-size" role="cell">24.8 MB</span>
+                <a class="release-link" role="cell" href="https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64-setup.exe" target="_blank" rel="noopener noreferrer">DroneLite_1.0.1_x64-setup.exe ↓</a>
+              </div>
+              <div class="release-row" role="row">
+                <span role="cell">Windows</span>
+                <span role="cell">x64 (.msi)</span>
+                <span class="release-size" role="cell">25.7 MB</span>
+                <a class="release-link" role="cell" href="https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64_en-US.msi" target="_blank" rel="noopener noreferrer">DroneLite_1.0.1_x64_en-US.msi ↓</a>
+              </div>
+              <div class="release-row" role="row">
+                <span role="cell">Linux</span>
+                <span role="cell">x64 (.deb)</span>
+                <span class="release-size" role="cell">25.9 MB</span>
+                <a class="release-link" role="cell" href="https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_amd64.deb" target="_blank" rel="noopener noreferrer">DroneLite_1.0.1_amd64.deb ↓</a>
+              </div>
+              <div class="release-row" role="row">
+                <span role="cell">Linux</span>
+                <span role="cell">x64 (.rpm)</span>
+                <span class="release-size" role="cell">25.9 MB</span>
+                <a class="release-link" role="cell" href="https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite-1.0.1-1.x86_64.rpm" target="_blank" rel="noopener noreferrer">DroneLite-1.0.1-1.x86_64.rpm ↓</a>
+              </div>
+              <div class="release-row" role="row">
+                <span role="cell">Linux</span>
+                <span role="cell">x64 (.AppImage)</span>
+                <span class="release-size" role="cell">100.5 MB</span>
+                <a class="release-link" role="cell" href="https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_amd64.AppImage" target="_blank" rel="noopener noreferrer">DroneLite_1.0.1_amd64.AppImage ↓</a>
+              </div>
+            </div>
           </div>
 
           <div class="launch-notes reveal">
             <details>
-              <summary data-i18n="dl.notes.title">First-launch notes for unsigned builds</summary>
+              <summary>First-launch notes for unsigned builds</summary>
               <ul>
-                <li data-i18n="dl.notes.mac">
-                  <strong>macOS:</strong> Right-click the app → Open, or run <code>xattr -cr /Applications/DroneLite.app</code>.
-                </li>
-                <li data-i18n="dl.notes.win">
-                  <strong>Windows:</strong> If SmartScreen appears, click More info → Run anyway.
-                </li>
-                <li data-i18n="dl.notes.linux">
-                  <strong>Linux:</strong> Use <code>sudo dpkg -i *.deb</code>, <code>sudo rpm -i *.rpm</code>, or <code>chmod +x *.AppImage</code>.
-                </li>
+                <li><strong>macOS:</strong> Right-click the app → Open, or run <code>xattr -cr /Applications/DroneLite.app</code>.</li>
+                <li><strong>Windows:</strong> If SmartScreen appears, click More info → Run anyway.</li>
+                <li><strong>Linux:</strong> Use <code>sudo dpkg -i *.deb</code>, <code>sudo rpm -i *.rpm</code>, or <code>chmod +x *.AppImage</code>.</li>
               </ul>
             </details>
             <a
@@ -351,10 +330,33 @@
               href="https://github.com/ilioner/DroneLite/releases"
               target="_blank"
               rel="noopener noreferrer"
-              data-i18n="dl.all"
-            >
-              All releases on GitHub ↗
-            </a>
+            >All releases on GitHub ↗</a>
+          </div>
+
+          <div class="faq-section reveal">
+            <h3 class="faq-title">Frequently Asked Questions</h3>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Which operating systems does DroneLite support?</summary>
+                <p>DroneLite provides prebuilt desktop installers for macOS (Apple Silicon and Intel .dmg), Windows x64 (NSIS .exe and .msi), and Linux x64 (.deb, .rpm, and .AppImage).</p>
+              </details>
+              <details class="faq-item">
+                <summary>Does DroneLite run completely offline?</summary>
+                <p>Yes. The desktop installer bundles all 3D models, training courses, and the 2,655-question exam bank locally as static assets, so no internet connection or local server setup is required.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Is DroneLite free to use?</summary>
+                <p>DroneLite is free for personal learning, research, and non-commercial educational teaching under its Non-Commercial Educational License. Commercial use or redistribution requires prior written permission.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Is the CAAC exam bank official?</summary>
+                <p>No. It contains 2,497 cleaned and deduplicated study questions plus 158 original 2024 regulation questions for teaching and self-testing; it is not an official closed CAAC exam bank.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Why do macOS or Windows show a warning on first launch?</summary>
+                <p>The community installers are currently unsigned. On macOS, right-click the app and choose Open (or run xattr -cr /Applications/DroneLite.app). On Windows, click More info and Run anyway.</p>
+              </details>
+            </div>
           </div>
         </div>
       </section>
@@ -363,20 +365,20 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img src="./assets/logo.svg" alt="" width="24" height="24" />
+          <img src="/assets/logo.svg" alt="" width="24" height="24" />
           <span>DroneLite</span>
-          <span class="footer-license" data-i18n="footer.license">Non-Commercial Educational License © 2026 ilioner</span>
+          <span class="footer-license">Non-Commercial Educational License © 2026 ilioner</span>
         </div>
         <div class="footer-links">
           <a href="https://github.com/ilioner/DroneLite" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/ilioner/DroneLite/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
           <a href="https://github.com/ilioner/DroneLite/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
           <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="https://linux.do/" target="_blank" rel="noopener noreferrer" data-i18n="footer.friend">Friend: linux.do</a>
+          <a href="https://linux.do/" target="_blank" rel="noopener noreferrer">Friend: linux.do</a>
         </div>
       </div>
     </footer>
 
-    <script src="./app.js" defer></script>
+    <script src="/app.js" defer></script>
   </body>
 </html>

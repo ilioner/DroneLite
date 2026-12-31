@@ -1,0 +1,21 @@
+{
+  "name": "DroneLite",
+  "short_name": "DroneLite",
+  "description": "3D drone simulation, circuit wiring, flight training, and CAAC exam preparation.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#071019",
+  "theme_color": "#071019",
+  "icons": [
+    {
+      "src": "/assets/icon-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

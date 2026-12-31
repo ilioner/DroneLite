@@ -20,6 +20,7 @@
   <img src="https://img.shields.io/badge/Express-4-303030?style=flat-square&logo=express&logoColor=white" alt="Express 4" />
   <img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
   <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 18+" />
+  <a href="https://dronelite.pages.dev/zh/"><img src="https://img.shields.io/badge/Website-dronelite.pages.dev-22d3ee?style=flat-square" alt="官方网站" /></a>
   <a href="https://github.com/ilioner/DroneLite/releases/latest"><img src="https://img.shields.io/github/v/release/ilioner/DroneLite?style=flat-square&color=22c55e" alt="Latest Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--Commercial-f59e0b?style=flat-square" alt="License: Non-Commercial" /></a>
 </p>
@@ -190,20 +191,20 @@ DroneLite/
 
 基于 **Rust + Tauri v2** 构建的离线桌面安装包已发布至 [GitHub Releases](https://github.com/ilioner/DroneLite/releases/latest)，安装后双击即可使用，不需要本地配置 Node.js 或单独启动后端进程。
 
-| 平台 | 架构 | 安装包（`v1.0.0`） | 体积 |
+| 平台 | 架构 | 安装包（`v1.0.1`） | 体积 |
 | :--- | :--- | :--- | ---: |
-| **macOS** | Apple Silicon（M1–M4） | [DroneLite_1.0.0_aarch64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_aarch64.dmg) | 26.1 MB |
-| **macOS** | Intel | [DroneLite_1.0.0_x64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64.dmg) | 25.9 MB |
-| **Windows** | x64（NSIS，推荐） | [DroneLite_1.0.0_x64-setup.exe](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64-setup.exe) | 24.8 MB |
-| **Windows** | x64（MSI） | [DroneLite_1.0.0_x64_en-US.msi](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64_en-US.msi) | 25.7 MB |
-| **Linux** | x64（`.deb`） | [DroneLite_1.0.0_amd64.deb](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.deb) | 25.9 MB |
-| **Linux** | x64（`.rpm`） | [DroneLite-1.0.0-1.x86_64.rpm](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite-1.0.0-1.x86_64.rpm) | 25.9 MB |
-| **Linux** | x64（`.AppImage`） | [DroneLite_1.0.0_amd64.AppImage](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.AppImage) | 100.5 MB |
+| **macOS** | Apple Silicon（M1–M4） | [DroneLite_1.0.1_aarch64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_aarch64.dmg) | 26.0 MB |
+| **macOS** | Intel | [DroneLite_1.0.1_x64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64.dmg) | 25.9 MB |
+| **Windows** | x64（NSIS，推荐） | [DroneLite_1.0.1_x64-setup.exe](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64-setup.exe) | 24.8 MB |
+| **Windows** | x64（MSI） | [DroneLite_1.0.1_x64_en-US.msi](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64_en-US.msi) | 25.7 MB |
+| **Linux** | x64（`.deb`） | [DroneLite_1.0.1_amd64.deb](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_amd64.deb) | 25.9 MB |
+| **Linux** | x64（`.rpm`） | [DroneLite-1.0.1-1.x86_64.rpm](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite-1.0.1-1.x86_64.rpm) | 25.9 MB |
+| **Linux** | x64（`.AppImage`） | [DroneLite_1.0.1_amd64.AppImage](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_amd64.AppImage) | 100.5 MB |
 
 > **首次启动说明（未签名构建）**
 > - **macOS**：若提示无法验证开发者，可右键应用 → **打开**，或在终端执行 `xattr -cr /Applications/DroneLite.app`。
 > - **Windows**：若弹出 SmartScreen 提示，点击 **更多信息** → **仍要运行**。
-> - **Linux**：`.deb` 使用 `sudo dpkg -i DroneLite_1.0.0_amd64.deb` 安装，`.rpm` 使用 `sudo rpm -i DroneLite-1.0.0-1.x86_64.rpm` 安装，`.AppImage` 执行 `chmod +x DroneLite_1.0.0_amd64.AppImage` 后直接运行。
+> - **Linux**：`.deb` 使用 `sudo dpkg -i DroneLite_1.0.1_amd64.deb` 安装，`.rpm` 使用 `sudo rpm -i DroneLite-1.0.1-1.x86_64.rpm` 安装，`.AppImage` 执行 `chmod +x DroneLite_1.0.1_amd64.AppImage` 后直接运行。
 >
 > 后续版本请前往 [Releases](https://github.com/ilioner/DroneLite/releases/latest) 获取；推送 `v*` Git 标签会自动触发 `.github/workflows/release.yml` 构建并发布三端安装包。
 

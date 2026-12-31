@@ -1,0 +1,31 @@
+# DroneLite
+
+> Offline cross-platform desktop platform for 3D drone education, engineering simulation, industry scenarios, and CAAC exam preparation.
+
+- Official Website (EN): https://dronelite.pages.dev/
+- Official Website (ZH): https://dronelite.pages.dev/zh/
+- Official Website (JA): https://dronelite.pages.dev/ja/
+- Source Repository: https://github.com/ilioner/DroneLite
+- Desktop Releases: https://github.com/ilioner/DroneLite/releases/latest
+- License: Personal Learning & Non-Commercial Educational License (Copyright (c) 2026 ilioner, All Rights Reserved)
+
+## Core Training Bays (3D)
+- Structure (`/structure`): Quad X exploded disassembly across frame, propulsion, control, and power subsystems.
+- Circuit Wiring (`/circuit`): Interactive 3D soldering workbench (default view) with polarity validation, topology, and digital-twin modes.
+- Assembly (`/assembly`): Guided installation order, screwdriver animations, and wire harness routing.
+- Fault Diagnosis (`/fault`): Virtual multimeter probing, root-cause isolation, and repair verification.
+- Flight Simulation (`/flight`): Preflight arming checks, altitude-hold hover, figure-eight course, and multi-camera flight field.
+
+## Industry Scenarios (3D)
+- Crop Protection: T50 agricultural drone spraying simulation with live coverage heatmap.
+- Aerial Surveying: Oblique photogrammetry, LiDAR flight routes, RTK fixed status, GCP markers, and live elevation point cloud.
+- Drone Soccer: FIDA D-40 16x7x4.5m netted arena, 3v3 / 5v5 matches, offside clear rule, and penalty timer.
+
+## CAAC Exam Bank & CBT Mock Exams
+- 2,655 cleaned questions (2,199 theory/pedagogy + 456 standalone oral Q&A), 12 chapters, 4 timed exam blueprints, mistake notebook, and instant keyword lookup.
+- Disclaimer: Intended for teaching and self-testing; not an official closed CAAC exam bank.
+
+## Supported Desktop Platforms (Rust + Tauri v2)
+- macOS: Apple Silicon (`.dmg`) and Intel (`.dmg`)
+- Windows: x64 NSIS (`.exe`, recommended) and MSI (`.msi`)
+- Linux: x64 `.deb`, `.rpm`, and `.AppImage`

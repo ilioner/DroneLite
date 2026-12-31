@@ -20,6 +20,7 @@
   <img src="https://img.shields.io/badge/Express-4-303030?style=flat-square&logo=express&logoColor=white" alt="Express 4" />
   <img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
   <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 18+" />
+  <a href="https://dronelite.pages.dev/ja/"><img src="https://img.shields.io/badge/Website-dronelite.pages.dev-22d3ee?style=flat-square" alt="公式サイト" /></a>
   <a href="https://github.com/ilioner/DroneLite/releases/latest"><img src="https://img.shields.io/github/v/release/ilioner/DroneLite?style=flat-square&color=22c55e" alt="Latest Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Non--Commercial-f59e0b?style=flat-square" alt="License: Non-Commercial" /></a>
 </p>
@@ -190,20 +191,20 @@ DroneLite/
 
 **Rust + Tauri v2** でビルドしたオフライン対応インストーラーを [GitHub Releases](https://github.com/ilioner/DroneLite/releases/latest) で配布しています。ローカルでの Node.js やバックエンドサーバー起動は不要です。
 
-| プラットフォーム | アーキテクチャ | インストーラー（`v1.0.0`） | サイズ |
+| プラットフォーム | アーキテクチャ | インストーラー（`v1.0.1`） | サイズ |
 | :--- | :--- | :--- | ---: |
-| **macOS** | Apple Silicon（M1–M4） | [DroneLite_1.0.0_aarch64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_aarch64.dmg) | 26.1 MB |
-| **macOS** | Intel | [DroneLite_1.0.0_x64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64.dmg) | 25.9 MB |
-| **Windows** | x64（NSIS・推奨） | [DroneLite_1.0.0_x64-setup.exe](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64-setup.exe) | 24.8 MB |
-| **Windows** | x64（MSI） | [DroneLite_1.0.0_x64_en-US.msi](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_x64_en-US.msi) | 25.7 MB |
-| **Linux** | x64（`.deb`） | [DroneLite_1.0.0_amd64.deb](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.deb) | 25.9 MB |
-| **Linux** | x64（`.rpm`） | [DroneLite-1.0.0-1.x86_64.rpm](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite-1.0.0-1.x86_64.rpm) | 25.9 MB |
-| **Linux** | x64（`.AppImage`） | [DroneLite_1.0.0_amd64.AppImage](https://github.com/ilioner/DroneLite/releases/download/v1.0.0/DroneLite_1.0.0_amd64.AppImage) | 100.5 MB |
+| **macOS** | Apple Silicon（M1–M4） | [DroneLite_1.0.1_aarch64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_aarch64.dmg) | 26.0 MB |
+| **macOS** | Intel | [DroneLite_1.0.1_x64.dmg](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64.dmg) | 25.9 MB |
+| **Windows** | x64（NSIS・推奨） | [DroneLite_1.0.1_x64-setup.exe](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64-setup.exe) | 24.8 MB |
+| **Windows** | x64（MSI） | [DroneLite_1.0.1_x64_en-US.msi](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_x64_en-US.msi) | 25.7 MB |
+| **Linux** | x64（`.deb`） | [DroneLite_1.0.1_amd64.deb](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_amd64.deb) | 25.9 MB |
+| **Linux** | x64（`.rpm`） | [DroneLite-1.0.1-1.x86_64.rpm](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite-1.0.1-1.x86_64.rpm) | 25.9 MB |
+| **Linux** | x64（`.AppImage`） | [DroneLite_1.0.1_amd64.AppImage](https://github.com/ilioner/DroneLite/releases/download/v1.0.1/DroneLite_1.0.1_amd64.AppImage) | 100.5 MB |
 
 > **初回起動時の注意（未署名ビルド）**
 > - **macOS**：Gatekeeper の警告が出る場合は、アプリを右クリック → **開く**、または `xattr -cr /Applications/DroneLite.app` を実行してください。
 > - **Windows**：SmartScreen が表示された場合は、**詳細情報** → **実行** をクリックしてください。
-> - **Linux**：`.deb` は `sudo dpkg -i DroneLite_1.0.0_amd64.deb`、`.rpm` は `sudo rpm -i DroneLite-1.0.0-1.x86_64.rpm`、`.AppImage` は `chmod +x DroneLite_1.0.0_amd64.AppImage` 後に実行してください。
+> - **Linux**：`.deb` は `sudo dpkg -i DroneLite_1.0.1_amd64.deb`、`.rpm` は `sudo rpm -i DroneLite-1.0.1-1.x86_64.rpm`、`.AppImage` は `chmod +x DroneLite_1.0.1_amd64.AppImage` 後に実行してください。
 >
 > 最新版は [Releases](https://github.com/ilioner/DroneLite/releases/latest) から確認できます。`v*` タグを push すると `.github/workflows/release.yml` が全プラットフォーム向けに自動ビルド・公開します。
 
