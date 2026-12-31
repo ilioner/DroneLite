@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DroneLite — 3D Drone Simulation &amp; Training Platform</title>
+    <meta
+      name="description"
+      content="Offline cross-platform desktop platform for 3D drone structure disassembly, circuit wiring, assembly, fault diagnosis, flight simulation, industry scenarios, and CAAC exam preparation."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <meta property="og:title" content="DroneLite — 3D Drone Simulation & Training Platform" />
+    <meta
+      property="og:description"
+      content="Five core 3D training bays, three industry scenarios, and a 2,655-question CAAC exam bank. Packaged for macOS, Windows, and Linux."
+    />
+    <meta property="og:image" content="./assets/home.jpg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="DroneLite home">
+          <img src="./assets/logo.svg" alt="" width="30" height="30" />
+          <span>DroneLite</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#modules" data-i18n="nav.modules">Modules</a>
+          <a href="#scenarios" data-i18n="nav.scenarios">Scenarios</a>
+          <a href="#exam" data-i18n="nav.exam">Exam Bank</a>
+          <a href="#download" data-i18n="nav.download">Download</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="is-active">EN</button>
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="ja">日本語</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="DroneLite">
+        <div class="hero-media" id="heroMedia">
+          <img
+            src="./assets/home.jpg"
+            alt="DroneLite 3D Quad X teaching drone inside hangar"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-eyebrow hero-enter" id="heroVersion">v1.0.1 · macOS · Windows · Linux</p>
+          <h1 class="hero-title hero-enter">DroneLite</h1>
+          <p class="hero-lead hero-enter" data-i18n="hero.lead">
+            3D drone structure, circuit wiring, assembly, fault diagnosis, flight simulation, and CAAC exam prep in one offline desktop app.
+          </p>
+          <div class="hero-actions hero-enter">
+            <a class="btn-primary" id="heroDownloadBtn" href="#download">
+              <span id="heroDownloadText" data-i18n="hero.cta">Download Desktop App</span>
+            </a>
+            <a
+              class="btn-link"
+              href="https://github.com/ilioner/DroneLite"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="hero.github"
+            >
+              View on GitHub ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="modules">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-index">01</span>
+            <h2 data-i18n="modules.title">Five Core Training Bays</h2>
+            <p data-i18n="modules.sub">
+              Structured end-to-end lab workflow built with Three.js and React Flow.
+            </p>
+          </div>
+
+          <div class="bays-grid">
+            <article class="bay-item bay-item--wide reveal">
+              <div class="bay-frame">
+                <img src="./assets/flight_exam_field_preview.jpg" alt="Flight simulation training field" loading="lazy" />
+              </div>
+              <div class="bay-meta">
+                <span class="bay-code">BAY-05</span>
+                <h3 data-i18n="bay.flight.title">Flight Simulation</h3>
+                <p data-i18n="bay.flight.desc">
+                  Arming checks, hover lock, figure-eight course, collision boundaries, and multi-camera flight field.
+                </p>
+              </div>
+            </article>
+
+            <article class="bay-item reveal">
+              <div class="bay-frame">
+                <img src="./assets/structure.jpg" alt="Quad X 3D structure exploded view" loading="lazy" />
+              </div>
+              <div class="bay-meta">
+                <span class="bay-code">BAY-01</span>
+                <h3 data-i18n="bay.structure.title">Structure</h3>
+                <p data-i18n="bay.structure.desc">
+                  Exploded Quad X disassembly across frame, propulsion, control, and power subsystems.
+                </p>
+              </div>
+            </article>
+
+            <article class="bay-item reveal">
+              <div class="bay-frame">
+                <img src="./assets/circuit.jpg" alt="3D circuit wiring and soldering workbench" loading="lazy" />
+              </div>
+              <div class="bay-meta">
+                <span class="bay-code">BAY-02</span>
+                <h3 data-i18n="bay.circuit.title">Circuit Wiring</h3>
+                <p data-i18n="bay.circuit.desc">
+                  Defaults to interactive 3D soldering bench with polarity validation, topology, and digital-twin modes.
+                </p>
+              </div>
+            </article>
+
+            <article class="bay-item reveal">
+              <div class="bay-frame">
+                <img src="./assets/assembly.jpg" alt="3D drone assembly workbench" loading="lazy" />
+              </div>
+              <div class="bay-meta">
+                <span class="bay-code">BAY-03</span>
+                <h3 data-i18n="bay.assembly.title">Assembly</h3>
+                <p data-i18n="bay.assembly.desc">
+                  Step-by-step installation order, animated screwdriver fastening, and wire harness routing.
+                </p>
+              </div>
+            </article>
+
+            <article class="bay-item reveal">
+              <div class="bay-frame">
+                <img src="./assets/fault.jpg" alt="3D fault diagnosis workbench with multimeter" loading="lazy" />
+              </div>
+              <div class="bay-meta">
+                <span class="bay-code">BAY-04</span>
+                <h3 data-i18n="bay.fault.title">Fault Diagnosis</h3>
+                <p data-i18n="bay.fault.desc">
+                  Measure test points with virtual probes, isolate root causes, and verify repairs.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tinted" id="scenarios">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-index">02</span>
+            <h2 data-i18n="scenarios.title">Industry Scenarios</h2>
+            <p data-i18n="scenarios.sub">
+              Instant field simulations with zero assignment setup.
+            </p>
+          </div>
+
+          <div class="scenario-list">
+            <article class="scenario-row reveal">
+              <div class="scenario-media">
+                <img src="./assets/crop-protection.jpg" alt="Crop protection drone spraying simulation" loading="lazy" />
+              </div>
+              <div class="scenario-copy">
+                <span class="bay-code">SIM-01</span>
+                <h3 data-i18n="scn.crop.title">Crop Protection</h3>
+                <p data-i18n="scn.crop.desc">
+                  Swath spray coverage heatmap, T50 agricultural airframe, and resume-point SOP practice.
+                </p>
+              </div>
+            </article>
+
+            <article class="scenario-row reveal">
+              <div class="scenario-media">
+                <img src="./assets/surveying.jpg" alt="Aerial surveying LiDAR and photogrammetry scene" loading="lazy" />
+              </div>
+              <div class="scenario-copy">
+                <span class="bay-code">SIM-02</span>
+                <h3 data-i18n="scn.survey.title">Aerial Surveying</h3>
+                <p data-i18n="scn.survey.desc">
+                  Oblique photogrammetry and LiDAR routes, RTK fixed status, GCP markers, and live elevation point cloud.
+                </p>
+              </div>
+            </article>
+
+            <article class="scenario-row reveal">
+              <div class="scenario-media">
+                <img src="./assets/drone-football.jpg" alt="FIDA D-40 drone soccer netted arena" loading="lazy" />
+              </div>
+              <div class="scenario-copy">
+                <span class="bay-code">SIM-03</span>
+                <h3 data-i18n="scn.soccer.title">Drone Soccer</h3>
+                <p data-i18n="scn.soccer.desc">
+                  16×7×4.5m netted arena, 3v3 / 5v5 matches, offside clear rule, penalty timer, and four camera views.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="exam">
+        <div class="container">
+          <div class="exam-band reveal">
+            <div class="exam-head">
+              <span class="section-index">03</span>
+              <h2 data-i18n="exam.title">CAAC Exam Bank &amp; Mock CBT</h2>
+              <p data-i18n="exam.desc">
+                Built-in offline study roadmap, chapter drills, timed mock exams, mistake notebook, and instant keyword lookup. Cleaned for self-testing; not an official closed bank.
+              </p>
+            </div>
+            <dl class="exam-metrics">
+              <div>
+                <dt data-i18n="exam.m1">Questions</dt>
+                <dd>2,655</dd>
+              </div>
+              <div>
+                <dt data-i18n="exam.m2">Chapters</dt>
+                <dd>12</dd>
+              </div>
+              <div>
+                <dt data-i18n="exam.m3">Exam Blueprints</dt>
+                <dd>4</dd>
+              </div>
+              <div>
+                <dt data-i18n="exam.m4">Standalone Oral Q&amp;A</dt>
+                <dd>456</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--download" id="download">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-index">04</span>
+            <h2 data-i18n="dl.title">Download DroneLite</h2>
+            <p id="releaseSubtitle" data-i18n="dl.sub">
+              Built with Rust + Tauri v2. Runs fully offline with no local runtime setup.
+            </p>
+          </div>
+
+          <div class="release-table reveal" role="table" aria-label="Desktop installers">
+            <div class="release-row release-row--head" role="row">
+              <span role="columnheader" data-i18n="dl.col.platform">Platform</span>
+              <span role="columnheader" data-i18n="dl.col.arch">Format / Arch</span>
+              <span role="columnheader" data-i18n="dl.col.size">Size</span>
+              <span role="columnheader" data-i18n="dl.col.file">Installer</span>
+            </div>
+            <div id="releaseRows"></div>
+          </div>
+
+          <div class="launch-notes reveal">
+            <details>
+              <summary data-i18n="dl.notes.title">First-launch notes for unsigned builds</summary>
+              <ul>
+                <li data-i18n="dl.notes.mac">
+                  <strong>macOS:</strong> Right-click the app → Open, or run <code>xattr -cr /Applications/DroneLite.app</code>.
+                </li>
+                <li data-i18n="dl.notes.win">
+                  <strong>Windows:</strong> If SmartScreen appears, click More info → Run anyway.
+                </li>
+                <li data-i18n="dl.notes.linux">
+                  <strong>Linux:</strong> Use <code>sudo dpkg -i *.deb</code>, <code>sudo rpm -i *.rpm</code>, or <code>chmod +x *.AppImage</code>.
+                </li>
+              </ul>
+            </details>
+            <a
+              class="all-releases"
+              href="https://github.com/ilioner/DroneLite/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="dl.all"
+            >
+              All releases on GitHub ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/logo.svg" alt="" width="24" height="24" />
+          <span>DroneLite</span>
+          <span class="footer-license" data-i18n="footer.license">Non-Commercial Educational License © 2026 ilioner</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/ilioner/DroneLite" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/ilioner/DroneLite/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/ilioner/DroneLite/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a href="https://linux.do/" target="_blank" rel="noopener noreferrer" data-i18n="footer.friend">Friend: linux.do</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
