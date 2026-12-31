@@ -197,7 +197,31 @@ async function hydrateRepoMeta() {
   }
 }
 
+function initFilmPlayer() {
+  const frame = document.getElementById('filmFrame');
+  const video = document.getElementById('promoVideo');
+  const playBtn = document.getElementById('filmPlayBtn');
+  if (!frame || !video || !playBtn) return;
+
+  playBtn.addEventListener('click', () => {
+    video.controls = true;
+    frame.classList.add('is-playing');
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  });
+
+  video.addEventListener('play', () => {
+    video.controls = true;
+    frame.classList.add('is-playing');
+  });
+
+  video.addEventListener('ended', () => {
+    frame.classList.remove('is-playing');
+  });
+}
+
 applyHeroDownload(FALLBACK_TAG, readStaticAssetsFromDom());
 initMotion();
+initFilmPlayer();
 hydrateLatestRelease();
 hydrateRepoMeta();
