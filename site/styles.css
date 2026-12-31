@@ -106,6 +106,42 @@ code {
   color: var(--ink);
 }
 
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.header-github {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(226, 232, 240, 0.04);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.header-github:hover {
+  border-color: var(--line-strong);
+  background: rgba(226, 232, 240, 0.1);
+}
+
+.header-github-stars {
+  padding-left: 7px;
+  border-left: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
 .lang-switch {
   display: inline-flex;
   border: 1px solid var(--line);
@@ -670,6 +706,14 @@ code {
 
   .hero-media img {
     object-position: 70% 50%;
+  }
+
+  .header-github-label {
+    display: none;
+  }
+
+  .header-github {
+    padding: 0 8px;
   }
 
   .footer-license {

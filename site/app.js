@@ -375,7 +375,26 @@ async function hydrateLatestRelease() {
   }
 }
 
+async function hydrateRepoMeta() {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const starsEl = document.getElementById('headerRepoStars');
+    if (starsEl && typeof data?.stargazers_count === 'number') {
+      const count = data.stargazers_count;
+      starsEl.textContent = `★ ${count >= 1000 ? `${(count / 1000).toFixed(1)}k` : count}`;
+      starsEl.hidden = false;
+    }
+  } catch {
+    // keep header clean when offline or rate-limited
+  }
+}
+
 renderReleaseRows();
 initLanguage();
 initMotion();
 hydrateLatestRelease();
+hydrateRepoMeta();
