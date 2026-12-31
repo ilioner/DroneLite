@@ -1,12 +1,14 @@
 <div align="center">
 
+<img src="./frontend/public/logo.svg" width="84" height="84" alt="DroneLite Logo" />
+
 <h1>DroneLite</h1>
 
-<p><strong>面向无人机教学与实训的 Web 端三维虚拟仿真平台</strong></p>
+<p><strong>Web-Based 3D Virtual Simulation & Training Platform for Drones</strong></p>
 
 <p>
-  <strong>简体中文</strong> ·
-  <a href="./README.en.md">English</a> ·
+  <strong>English</strong> ·
+  <a href="./README.zh-CN.md">简体中文</a> ·
   <a href="./README.ja.md">日本語</a>
 </p>
 
@@ -21,184 +23,184 @@
 </p>
 
 <p>
-  <a href="#功能模块">功能模块</a> ·
-  <a href="#场景预览">场景预览</a> ·
-  <a href="#架构与技术栈">架构与技术栈</a> ·
-  <a href="#快速启动">快速启动</a> ·
-  <a href="#后端接口与配置">后端接口</a> ·
-  <a href="#3d-资产脚本">3D 资产管线</a> ·
-  <a href="#后续规划roadmap">Roadmap</a> ·
-  <a href="#许可声明">许可声明</a>
+  <a href="#modules">Modules</a> ·
+  <a href="#visual-preview">Visual Preview</a> ·
+  <a href="#architecture--tech-stack">Tech Stack</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#backend-api--configuration">Backend API</a> ·
+  <a href="#3d-asset-scripts">3D Assets</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#license">License</a>
 </p>
 
 <br />
 
-<img src="./frontend/public/images/bays/home.jpg" width="90%" alt="DroneLite 三维机库与 Quad X 教学机" />
+<img src="./frontend/public/images/bays/home.jpg" width="90%" alt="DroneLite 3D Hangar and Quad X Teaching Drone" />
 
 </div>
 
 <br />
 
-> **打开即用**：无需登录、数据库或 Docker 环境。首页提供三维机库展示与九宫格实验舱入口，覆盖从结构拆解到飞行控制的 **5 个核心实训模块**、植保/测绘/无人机足球 **3 个行业应用场景**，以及内置 **2,655 题的 CAAC 考证题库与 CBT 全真模考模块（`/exam`）**。
+> **Ready Out of the Box**: The home page provides a 3D hangar showcase and a 3×3 lab matrix portal covering **5 core training modules**, **3 industry application scenarios** (crop protection, aerial surveying, and drone soccer), and a **2,655-question CAAC exam bank & CBT mock exam module (`/exam`)**.
 
 ---
 
-## 功能模块
+## Modules
 
-### 核心实训舱
+### Core Training Bays
 
-| 模块 | 路由 | 主要内容 |
+| Module | Route | Overview |
 | :--- | :--- | :--- |
-| **结构认知** | `/structure` | 四轴 `Quad X` 三维爆炸拆解与系统层级认知（结构 / 动力 / 控制 / 供电） |
-| **电路连接** | `/circuit` | 基于 `React Flow` 的端口级接线交互、供电分配与信号链路校验 |
-| **装配实训** | `/assembly` | 基于 `dnd-kit` 的 8 步标准工艺装调、工位匹配与质检反馈 |
-| **故障诊断** | `/fault` | 覆盖多故障域的案例库、测点数据采集与根因推理验证 |
-| **飞行仿真** | `/flight` | 起飞前安全检查、电机解锁、起飞、悬停、姿态控制与降落训练 |
+| **Structure** | `/structure` | 3D exploded view of a `Quad X` quadcopter and subsystem hierarchy (frame / propulsion / control / power) |
+| **Circuit Wiring** | `/circuit` | Port-level wiring interaction, power distribution, and signal path validation powered by `React Flow` |
+| **Assembly** | `/assembly` | 8-step standard assembly workflow, station matching, and QA feedback powered by `dnd-kit` |
+| **Fault Diagnosis** | `/fault` | Multi-domain fault case library, test-point probing, and root-cause reasoning verification |
+| **Flight Simulation** | `/flight` | Pre-flight safety checks, arming, takeoff, hovering, attitude control, and landing training |
 
-### 行业应用场景（场景大厅 `/scenarios`）
+### Industry Scenarios (Lobby `/scenarios`)
 
-| 场景 | 路由 | 主要内容 |
+| Scenario | Route | Overview |
 | :--- | :--- | :--- |
-| **植保模拟** | `/scenarios/crop-protection` | 农田喷洒作业规划与精准喷幅模拟 |
-| **无人机测绘** | `/scenarios/surveying` | 正射（DOM）、五向倾斜摄影与 LiDAR 点云采集及像控精度复盘 |
-| **无人机足球** | `/scenarios/drone-football` | FIDA Class 40 (D-40) / FAI F9A-A 三维网笼对抗、越位与点球规则模拟 |
+| **Crop Protection** | `/scenarios/crop-protection` | Agricultural spraying route planning and precision swath simulation |
+| **Aerial Surveying** | `/scenarios/surveying` | Orthophoto (DOM), 5-direction oblique photography, LiDAR point-cloud capture, and GCP accuracy review |
+| **Drone Soccer** | `/scenarios/drone-football` | FIDA Class 40 (D-40) / FAI F9A-A 3D netted arena matches with offside and penalty rules |
 
-### 考证题库与全真模考（`/exam`）
+### CAAC Exam Bank & CBT Mock Exam (`/exam`)
 
-对照现行《无人驾驶航空器飞行管理暂行条例》（2024-01-01）、`CCAR-92` 及 CAAC 多旋翼操控员考纲构建，采用浅色机考 CBT 界面，进度保存在浏览器本地：
+Aligned with China's *Interim Regulation on the Flight Management of Unmanned Aircraft* (effective 2024-01-01), `CCAR-92`, and CAAC multirotor pilot exam blueprints, styled as a light CBT exam sheet with browser-local progress storage:
 
-| 功能 | 说明 |
+| Feature | Details |
 | :--- | :--- |
-| **分级题库（2,655 题）** | 理论与教员 **2,199 题** + 独立综合问答机考池 **456 题**；支持标记并一键排除 `77` 道旧规参考题 |
-| **4 套模考蓝图** | 视距内（100 题 / 120 分钟 / 70 分）、超视距（100 题 / 120 分钟 / 80 分）、教员（40 题 / 每题 2.5 分 / 60 分钟 / 80 分）、实践综合问答（10 题 / 20 分钟 / 7 分） |
-| **备考地图与实训联动** | 5 阶段学习路径与 12 章进度/正确率跟踪，关联跳转对应 3D 实训舱 |
-| **练习与复盘** | 按 12 章 / 7 科目顺序或随机刷题、全库检索、错题本、收藏夹、成绩单与逐题解析（含快捷键） |
+| **Question Pool (2,655 Qs)** | **2,199** theory & instructor questions + **456** standalone oral Q&A questions; flags `77` legacy-rule items with a one-click filter |
+| **4 Mock Exam Blueprints** | VLOS (100 Q / 120 min / 70 pass), BVLOS (100 Q / 120 min / 80 pass), Instructor (40 Q / 2.5 pts each / 60 min / 80 pass), Oral Q&A (10 Q / 20 min / 7 pass) |
+| **Study Roadmap & 3D Links** | 5-stage syllabus ledger tracking coverage & accuracy across 12 chapters, linking directly to corresponding 3D training bays |
+| **Practice & Review** | Chapter (12) / category (7) sequential or shuffled drills, full-bank search, wrong-answer book, favorites, printable-style score sheet, and keyboard shortcuts |
 
-> 题库由整理清洗的 CAAC 备考资料（2,497 题）与原创 2024 法规核心题（158 题）组成，非官方闭卷原题库，仅供教学与备考自测；原始资料文档未纳入仓库。
+> Composed of 2,497 cleaned CAAC study questions plus 158 original 2024 regulation questions. This is not an official closed exam bank and is intended for education and self-testing; raw source documents are excluded from the repository.
 
 ---
 
-## 场景预览
+## Visual Preview
 
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="./frontend/public/images/bays/structure.jpg" width="100%" alt="结构认知" /><br />
-      <sub><b>结构认知</b> · <code>/structure</code></sub>
+      <img src="./frontend/public/images/bays/structure.jpg" width="100%" alt="Structure" /><br />
+      <sub><b>Structure</b> · <code>/structure</code></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./frontend/public/images/bays/circuit.jpg" width="100%" alt="电路连接" /><br />
-      <sub><b>电路连接</b> · <code>/circuit</code></sub>
+      <img src="./frontend/public/images/bays/circuit.jpg" width="100%" alt="Circuit Wiring" /><br />
+      <sub><b>Circuit Wiring</b> · <code>/circuit</code></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./frontend/public/images/bays/assembly.jpg" width="100%" alt="装配实训" /><br />
-      <sub><b>装配实训</b> · <code>/assembly</code></sub>
+      <img src="./frontend/public/images/bays/assembly.jpg" width="100%" alt="Assembly" /><br />
+      <sub><b>Assembly</b> · <code>/assembly</code></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./frontend/public/images/bays/fault.jpg" width="100%" alt="故障诊断" /><br />
-      <sub><b>故障诊断</b> · <code>/fault</code></sub>
+      <img src="./frontend/public/images/bays/fault.jpg" width="100%" alt="Fault Diagnosis" /><br />
+      <sub><b>Fault Diagnosis</b> · <code>/fault</code></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="25%">
-      <img src="./frontend/public/images/bays/flight_exam_field_preview.jpg" width="100%" alt="飞行仿真" /><br />
-      <sub><b>飞行仿真</b> · <code>/flight</code></sub>
+      <img src="./frontend/public/images/bays/flight_exam_field_preview.jpg" width="100%" alt="Flight Simulation" /><br />
+      <sub><b>Flight Simulation</b> · <code>/flight</code></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./frontend/public/images/bays/crop-protection.jpg" width="100%" alt="植保模拟" /><br />
-      <sub><b>植保模拟</b> · <code>/scenarios/crop-protection</code></sub>
+      <img src="./frontend/public/images/bays/crop-protection.jpg" width="100%" alt="Crop Protection" /><br />
+      <sub><b>Crop Protection</b> · <code>/scenarios/crop-protection</code></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./frontend/public/images/bays/surveying.jpg" width="100%" alt="无人机测绘" /><br />
-      <sub><b>无人机测绘</b> · <code>/scenarios/surveying</code></sub>
+      <img src="./frontend/public/images/bays/surveying.jpg" width="100%" alt="Aerial Surveying" /><br />
+      <sub><b>Aerial Surveying</b> · <code>/scenarios/surveying</code></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./frontend/public/images/bays/drone-football.jpg" width="100%" alt="无人机足球" /><br />
-      <sub><b>无人机足球</b> · <code>/scenarios/drone-football</code></sub>
+      <img src="./frontend/public/images/bays/drone-football.jpg" width="100%" alt="Drone Soccer" /><br />
+      <sub><b>Drone Soccer</b> · <code>/scenarios/drone-football</code></sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 架构与技术栈
+## Architecture & Tech Stack
 
 ```mermaid
 flowchart LR
-  subgraph Assets["3D 资产管线"]
-    B["Blender Python\n(script/blender/)"] -->|".glb & 预览图"| P["frontend/public/\nmodels/ & images/"]
+  subgraph Assets["3D Asset Pipeline"]
+    B["Blender Python\n(script/blender/)"] -->|".glb & Previews"| P["frontend/public/\nmodels/ & images/"]
   end
-  subgraph FE["前端应用 (React 18 + Vite 5)"]
-    UI["实训舱 / 场景大厅 / 考证题库\nThree.js · React Flow · dnd-kit"]
-    SIM["仿真与规则引擎\n(纯前端独立运行 3 大行业场景)"]
+  subgraph FE["Frontend (React 18 + Vite 5)"]
+    UI["Training Bays · Lobby · CBT Exam\nThree.js · React Flow · dnd-kit"]
+    SIM["Simulation & Rule Engines\n(3 standalone frontend scenarios)"]
   end
-  subgraph BE["轻量只读后端 (Express 4)"]
+  subgraph BE["Lightweight Read-Only API (Express 4)"]
     API["/api/dashboard · /api/experiments\n/api/modules/:key · /api/exam*"]
-    DATA["静态课程与题库数据\n(backend/src/content/)"]
+    DATA["Static Courses & Exam Bank\n(backend/src/content/)"]
   end
   P --> UI
-  UI <-->|"HTTP JSON (5 核心模块 + 题库)"| API
+  UI <-->|"HTTP JSON (5 core modules + exam)"| API
   DATA --> API
   UI --- SIM
 ```
 
-| 层级 | 核心技术 |
+| Layer | Technologies |
 | :--- | :--- |
-| **前端** | React 18、TypeScript、Vite 5、Three.js / `@react-three/fiber` / `@react-three/drei`、`React Flow`、`dnd-kit`、Emotion、`@tanstack/react-query`、Vitest |
-| **后端** | Express 4、TypeScript、Zod、Helmet、CORS、`express-rate-limit`、Vitest / Supertest |
-| **3D 资产管线** | Blender Python（headless 脚本生成 / 精修 `.glb` 模型与预览图） |
+| **Frontend** | React 18, TypeScript, Vite 5, Three.js / `@react-three/fiber` / `@react-three/drei`, `React Flow`, `dnd-kit`, Emotion, `@tanstack/react-query`, Vitest |
+| **Backend** | Express 4, TypeScript, Zod, Helmet, CORS, `express-rate-limit`, Vitest / Supertest |
+| **3D Asset Pipeline** | Blender Python (headless scripts to generate and refine `.glb` models and preview renders) |
 
 ---
 
-## 目录结构
+## Project Structure
 
 ```text
 DroneLite/
-├── backend/                  # Express 课程目录只读 API（无数据库、无登录依赖）
-├── frontend/                 # React + Vite + Three.js 前端应用与静态 3D 模型资源
-│   ├── public/images/        # 九宫格舱位与场景预览图
-│   ├── public/models/        # GLB 三维模型资产
-│   └── src/                  # 页面、组件、仿真引擎与测试
-├── script/                   # 开发启停脚本与 Blender 资产生成脚本
-│   ├── dev.mjs               # 统一开发进程管理核心（start/restart/stop/status）
-│   ├── start-dev.*           # 启动前后端（.sh / .ps1 / .bat）
-│   ├── restart-dev.*         # 重启前后端（.sh / .ps1 / .bat）
-│   ├── stop-dev.*            # 停止由脚本管理的前后端进程（.sh / .ps1 / .bat）
-│   ├── status-dev.*          # 查看运行状态与健康检查（.sh / .ps1 / .bat）
-│   └── blender/              # Blender 三维模型生成与精修脚本
+├── backend/                  # Express read-only course catalog & exam API
+├── frontend/                 # React + Vite + Three.js app and static 3D model assets
+│   ├── public/images/        # 3×3 lab bay and scenario preview images
+│   ├── public/models/        # GLB 3D model assets
+│   └── src/                  # Pages, components, simulation engines, and tests
+├── script/                   # Dev lifecycle scripts and Blender asset generation scripts
+│   ├── dev.mjs               # Unified process manager core (start/restart/stop/status)
+│   ├── start-dev.*           # Start frontend & backend (.sh / .ps1 / .bat)
+│   ├── restart-dev.*         # Restart frontend & backend (.sh / .ps1 / .bat)
+│   ├── stop-dev.*            # Stop managed frontend & backend processes (.sh / .ps1 / .bat)
+│   ├── status-dev.*          # Check running status & health endpoints (.sh / .ps1 / .bat)
+│   └── blender/              # Blender 3D model generation & refinement scripts
 ├── docs/
-│   └── design-standards.md   # 各核心模块工程设计标准参考
-├── LICENSE                   # 个人学习与非商业使用许可声明
-├── README.md                 # 简体中文说明（当前）
-├── README.en.md              # English Documentation
+│   └── design-standards.md   # Engineering design standards reference for core modules
+├── LICENSE                   # Personal learning & non-commercial license
+├── README.md                 # English Documentation (default)
+├── README.zh-CN.md           # 简体中文说明
 └── README.ja.md              # 日本語ドキュメント
 ```
 
 ---
 
-## 环境要求
+## Requirements
 
-- **Node.js 18+** 与 **npm**（本地运行不需要 Docker 或 PostgreSQL）
-- **Blender**（可选，仅在重新生成或精修 `.glb` 三维资产时需要）
+- **Node.js 18+** and **npm**
+- **Blender** (optional, only required when regenerating or refining `.glb` 3D assets)
 
 ---
 
-## 快速启动
+## Quick Start
 
-### 一键脚本（推荐）
+### One-Click Scripts (Recommended)
 
-所有开发脚本统一收口在 `script/` 目录下，支持 macOS / Linux / Windows。
+All development scripts live under `script/` and support macOS / Linux / Windows.
 
-**macOS / Linux：**
+**macOS / Linux:**
 
 ```bash
-./script/start-dev.sh     # 首次启动：自动准备 .env、按需安装依赖并启动前后端
-./script/status-dev.sh    # 查看进程和健康检查状态
-./script/restart-dev.sh   # 重启前后端服务
-./script/stop-dev.sh      # 停止脚本管理的前后端进程
+./script/start-dev.sh     # First run: prepares .env, installs deps as needed, starts FE & BE
+./script/status-dev.sh    # Inspect running processes and health checks
+./script/restart-dev.sh   # Restart frontend & backend services
+./script/stop-dev.sh      # Stop processes managed by the script
 ```
 
-**Windows PowerShell（也可直接双击对应 `.bat`）：**
+**Windows PowerShell (or double-click the corresponding `.bat` files):**
 
 ```powershell
 .\script\start-dev.ps1
@@ -207,34 +209,34 @@ DroneLite/
 .\script\stop-dev.ps1
 ```
 
-**附加选项：**
+**Additional Options:**
 
 ```bash
-./script/start-dev.sh --install   # 强制重新执行 npm install
-node script/dev.mjs help          # 查看完整命令说明
+./script/start-dev.sh --install   # Force re-running npm install
+node script/dev.mjs help          # Show full command help
 ```
 
-启动后默认地址：
+Default URLs after startup:
 
-| 服务 | 默认地址 / 说明 |
+| Service | Default Address / Location |
 | :--- | :--- |
-| **前端** | `http://localhost:5173` |
-| **后端** | `http://localhost:3001` |
-| **运行日志与 PID 记录** | `.run/`（已在 `.gitignore` 中忽略） |
+| **Frontend** | `http://localhost:5173` |
+| **Backend** | `http://localhost:3001` |
+| **Runtime Logs & PIDs** | `.run/` (ignored by `.gitignore`) |
 
-> Vite HMR 与 `tsx watch` 会自动热重载源码，普通代码修改无需手动重启。
+> Vite HMR and `tsx watch` automatically hot-reload source changes, so routine edits do not require manual restarts.
 
 <details>
-<summary><b>手动启动步骤（展开查看）</b></summary>
+<summary><b>Manual Startup (expand)</b></summary>
 
 ```bash
-# 1. 复制后端环境变量模板
+# 1. Copy the backend environment template
 cp backend/.env.example backend/.env
 
-# 2. 安装并启动后端
+# 2. Install dependencies and start the backend
 cd backend && npm install && npm run dev
 
-# 3. 新开终端安装并启动前端
+# 3. In a new terminal, install dependencies and start the frontend
 cd frontend && npm install && npm run dev
 ```
 
@@ -242,9 +244,9 @@ cd frontend && npm install && npm run dev
 
 ---
 
-## 后端接口与配置
+## Backend API & Configuration
 
-`backend/.env.example`（仅包含公开模板变量；本地 `backend/.env` 已在 `.gitignore` 中忽略，请勿提交真实环境配置）：
+`backend/.env.example` (public template variables only; local `backend/.env` is ignored via `.gitignore` — do not commit real environment configs):
 
 ```env
 PORT=3001
@@ -253,51 +255,51 @@ RATE_LIMIT_WINDOW_MS=900000
 RATE_LIMIT_MAX_REQUESTS=100
 ```
 
-只读接口一览：
+Read-only endpoints:
 
-| 方法 | 路径 | 说明 |
+| Method | Path | Description |
 | :--- | :--- | :--- |
-| `GET` | `/health` | 服务健康检查 |
-| `GET` | `/ready` | 服务就绪检查 |
-| `GET` | `/api/dashboard` | 核心训练模块目录 |
-| `GET` | `/api/experiments` | 实验列表摘要 |
-| `GET` | `/api/modules/:key` | 指定模块详情（`structure` / `circuit` / `assembly` / `fault` / `flight`） |
-| `GET` | `/api/exam/summary` | 考证题库汇总信息（题量、章节、蓝图、清洗统计，不含题干） |
-| `GET` | `/api/exam` | 完整题库与筛选查询（支持 `bank`、`category`、`chapter`、`excludeLegacy=1`、`q`） |
+| `GET` | `/health` | Service health check |
+| `GET` | `/ready` | Service readiness check |
+| `GET` | `/api/dashboard` | Core training module catalog |
+| `GET` | `/api/experiments` | Summary list of experiments |
+| `GET` | `/api/modules/:key` | Module details (`structure` / `circuit` / `assembly` / `fault` / `flight`) |
+| `GET` | `/api/exam/summary` | Exam bank metadata (counts, chapters, blueprints, cleaning stats; excludes stems) |
+| `GET` | `/api/exam` | Full exam bank & filtered search (`bank`, `category`, `chapter`, `excludeLegacy=1`, `q`) |
 
 ---
 
-## 3D 资产脚本
+## 3D Asset Scripts
 
-`script/blender/` 下保留用于生成与精修三维资产的脚本：
+Scripts for generating and refining 3D assets are kept under `script/blender/`:
 
-| 脚本 | 用途 |
+| Script | Purpose |
 | :--- | :--- |
-| `build_drone_soccer_arena.py` | 生成无人机足球 FIDA D-40 赛场与球机 `.glb` 及预览图 |
-| `build_flight_exam_field.py` | 生成飞行考核场地 `.glb`、碰撞体数据及预览图 |
-| `refine_surveying_environment.py` | 对测绘场地 `.glb` 进行植被与料堆细节精修 |
+| `build_drone_soccer_arena.py` | Generates FIDA D-40 drone soccer arena and drone ball `.glb` models plus preview renders |
+| `build_flight_exam_field.py` | Generates flight exam field `.glb`, collider data, and preview renders |
+| `refine_surveying_environment.py` | Refines vegetation and stockpile details on the surveying site `.glb` |
 
-运行示例（添加 `-- --inspect` 时输出到已忽略的 `outputs/` 目录）：
+Example (passing `-- --inspect` writes outputs to the gitignored `outputs/` directory):
 
 ```bash
 blender --background --python script/blender/build_drone_soccer_arena.py -- --inspect
 ```
 
-> macOS 下若命令行 `blender` 指向有问题，可直接调用 `/Applications/Blender.app/Contents/MacOS/Blender`。
+> On macOS, if `blender` in your PATH misbehaves, invoke `/Applications/Blender.app/Contents/MacOS/Blender` directly.
 
 ---
 
-## 开发检查与测试
+## Checks & Tests
 
 ```bash
-# 前端
+# Frontend
 cd frontend
 npm run type-check
 npm run lint
 npm run build
 npm test -- --run
 
-# 后端
+# Backend
 cd backend
 npm run type-check
 npm run lint
@@ -305,36 +307,36 @@ npm run build
 npm test -- --run
 ```
 
-代码格式化可使用 `npm run lint:fix` 和 `npm run format`。
+Code formatting is available via `npm run lint:fix` and `npm run format`.
 
 ---
 
-## 后续规划（Roadmap）
+## Roadmap
 
-当前版本保留「前端 + 轻量只读后端」架构，后端为 5 个核心实训舱（`structure` / `circuit` / `assembly` / `fault` / `flight`）及考证题库（`/exam`）提供静态只读接口；场景大厅与 3 个行业场景已可纯前端独立运行。后续计划如下：
+The current release keeps a "frontend + lightweight read-only backend" architecture: the backend serves static read-only catalogs for the 5 core training bays (`structure` / `circuit` / `assembly` / `fault` / `flight`) and the `/exam` question bank, while the scenario lobby and all 3 industry scenarios already run purely on the frontend. Planned improvements include:
 
-- **架构与部署**
-  - 按需扩展后端为完整教学服务（持久化数据库、用户与角色体系、训练记录存档、任务发布与自动评分）；
-  - 同时保留「静态前端部署」备选方案：若用于轻量演示，可将 `backend/src/content/` 静态课程数据在构建期接入前端，支持无后端静态托管。
-- **仿真与场景体验**
-  - 持续完善飞行考核场地物理碰撞、边界约束与评分反馈；
-  - 验证并按需切换更精细的测绘场地三维资产（`refine_surveying_environment.py`）；
-  - 深化无人机足球 AI 对抗策略、赛事规则细节与回放体验。
-- **工程化与开源完善**
-  - 清理 `backend/package.json` 中历史遗留的未引用依赖；
-  - 补充 CI 自动化检查（`type-check` / `lint` / `build` / 单元测试）；
-  - 完善关键三维交互流程的浏览器端 E2E 回归验证。
+- **Architecture & Deployment**
+  - Optionally expand the backend into a full teaching platform (persistent database, user & role system, training logs, assignment publishing, and automated grading);
+  - Keep a "static frontend hosting" option: for lightweight demos, bundle `backend/src/content/` static course data at build time for serverless static deployment.
+- **Simulation & Scenario Experience**
+  - Continue improving flight exam field physics collisions, boundary constraints, and scoring feedback;
+  - Validate and optionally adopt the refined surveying environment 3D asset (`refine_surveying_environment.py`);
+  - Deepen drone soccer AI tactics, competition rule nuances, and replay experience.
+- **Engineering & Open-Source Hygiene**
+  - Clean up legacy unused dependencies in `backend/package.json`;
+  - Add CI automation (`type-check` / `lint` / `build` / unit tests);
+  - Expand browser E2E regression tests covering critical 3D interactive workflows.
 
 ---
 
-## 相关文档
+## Related Docs
 
-- [docs/design-standards.md](./docs/design-standards.md)：四轴 `Quad X` 各实训模块的设计标准与技术选型依据。
+- [docs/design-standards.md](./docs/design-standards.md): Engineering design standards and technology rationale for each `Quad X` training module.
 
-## 许可声明
+## License
 
-本项目采用 [个人学习与非商业使用许可](./LICENSE)（Copyright © 2026 ilioner, All Rights Reserved）：允许保留版权声明用于个人学习、研究与非盈利教学演示；未经书面授权禁止商用、转售、二次分发或重签协议。如需商业授权，请通过 GitHub Issues 联系作者。
+This project is released under a [Personal Learning & Non-Commercial License](./LICENSE) (Copyright © 2026 ilioner, All Rights Reserved). Viewing, studying, and non-profit educational use are permitted provided copyright notices are retained. Commercial use, resale, standalone redistribution, or relicensing require prior written permission. For commercial licensing inquiries, please open a GitHub Issue.
 
-## 友情链接
+## Friend Links
 
 - [linux.do](https://linux.do/)

@@ -1,12 +1,14 @@
 <div align="center">
 
+<img src="./frontend/public/logo.svg" width="84" height="84" alt="DroneLite Logo" />
+
 <h1>DroneLite</h1>
 
 <p><strong>Web ベース 3D ドローン仮想シミュレーション・実習プラットフォーム</strong></p>
 
 <p>
-  <a href="./README.md">简体中文</a> ·
-  <a href="./README.en.md">English</a> ·
+  <a href="./README.md">English</a> ·
+  <a href="./README.zh-CN.md">简体中文</a> ·
   <strong>日本語</strong>
 </p>
 
@@ -39,7 +41,7 @@
 
 <br />
 
-> **開いてすぐ使える**：ログイン、データベース、Docker 環境は不要です。トップページには 3D ハンガー展示と 3×3 ラボグリッドを備え、**5 つのコア実習モジュール**、農薬散布・測量・ドローンサッカーの **3 つの産業応用シナリオ**、さらに **2,655 問収録の CAAC 学科試験問題集・CBT 模擬試験モジュール（`/exam`）** を利用できます。
+> **開いてすぐ使える**：トップページには 3D ハンガー展示と 3×3 ラボグリッドを備え、**5 つのコア実習モジュール**、農薬散布・測量・ドローンサッカーの **3 つの産業応用シナリオ**、さらに **2,655 問収録の CAAC 学科試験問題集・CBT 模擬試験モジュール（`/exam`）** を利用できます。
 
 ---
 
@@ -154,7 +156,7 @@ flowchart LR
 
 ```text
 DroneLite/
-├── backend/                  # Express 静的コースカタログ API（DB・認証なし）
+├── backend/                  # Express 静的コースカタログ・試験問題集 API
 ├── frontend/                 # React + Vite + Three.js フロントエンド & 静的 3D モデル
 │   ├── public/images/        # 3×3 ラボベイ・シナリオのプレビュー画像
 │   ├── public/models/        # GLB 3D モデルアセット
@@ -169,8 +171,8 @@ DroneLite/
 ├── docs/
 │   └── design-standards.md   # 各コアモジュールの設計標準リファレンス
 ├── LICENSE                   # 個人学習・非商用利用ライセンス
-├── README.md                 # 简体中文说明
-├── README.en.md              # English Documentation
+├── README.md                 # English Documentation (default)
+├── README.zh-CN.md           # 简体中文说明
 └── README.ja.md              # 日本語ドキュメント（現在）
 ```
 
@@ -178,7 +180,7 @@ DroneLite/
 
 ## 動作環境
 
-- **Node.js 18+** および **npm**（ローカル実行に Docker や PostgreSQL は不要）
+- **Node.js 18+** および **npm**
 - **Blender**（任意：`.glb` 3D アセットを再生成・精修する場合のみ必要）
 
 ---
