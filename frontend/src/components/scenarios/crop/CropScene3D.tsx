@@ -196,8 +196,9 @@ class CropSceneErrorBoundary extends Component<
 
 export function CropScene3D(props: CropScene3DProps) {
   const { loading: sceneLoading, onPendingChange } = useSceneLoading();
+  const webglAvailable = useMemo(supportsWebGL, []);
   const fallback = <Fallback state={props.state} doseGrid={props.doseGrid} route={props.route} />;
-  if (!supportsWebGL()) return fallback;
+  if (!webglAvailable) return fallback;
 
   return (
     <CropSceneErrorBoundary fallback={fallback}>

@@ -535,13 +535,14 @@ export function SoccerScene3D({
   cameraMode: SoccerCameraMode;
 }) {
   const { loading: sceneLoading, onPendingChange } = useSceneLoading();
+  const webglAvailable = useMemo(supportsWebGL, []);
   useEffect(() => {
     useGLTF.preload(ARENA_GLB_URL);
     useGLTF.preload(BLUE_BALL_GLB_URL);
     useGLTF.preload(RED_BALL_GLB_URL);
   }, []);
 
-  if (!supportsWebGL()) return FallbackView;
+  if (!webglAvailable) return FallbackView;
 
   return (
     <SoccerErrorBoundary fallback={FallbackView}>
