@@ -39,7 +39,7 @@
 
 <br />
 
-> **打开即用**：无需登录、数据库或 Docker 环境。首页提供三维机库展示与九宫格实验舱入口，覆盖从结构拆解到飞行控制的 **5 个核心实训模块**，以及植保、测绘和无人机足球 **3 个行业应用场景**。
+> **打开即用**：无需登录、数据库或 Docker 环境。首页提供三维机库展示与九宫格实验舱入口，覆盖从结构拆解到飞行控制的 **5 个核心实训模块**、植保/测绘/无人机足球 **3 个行业应用场景**，以及内置 **2,655 题的 CAAC 考证题库与 CBT 全真模考模块（`/exam`）**。
 
 ---
 
@@ -62,6 +62,19 @@
 | **植保模拟** | `/scenarios/crop-protection` | 农田喷洒作业规划与精准喷幅模拟 |
 | **无人机测绘** | `/scenarios/surveying` | 正射（DOM）、五向倾斜摄影与 LiDAR 点云采集及像控精度复盘 |
 | **无人机足球** | `/scenarios/drone-football` | FIDA Class 40 (D-40) / FAI F9A-A 三维网笼对抗、越位与点球规则模拟 |
+
+### 考证题库与全真模考（`/exam`）
+
+对照现行《无人驾驶航空器飞行管理暂行条例》（2024-01-01）、`CCAR-92` 及 CAAC 多旋翼操控员考纲构建，采用浅色机考 CBT 界面，进度保存在浏览器本地：
+
+| 功能 | 说明 |
+| :--- | :--- |
+| **分级题库（2,655 题）** | 理论与教员 **2,199 题** + 独立综合问答机考池 **456 题**；支持标记并一键排除 `77` 道旧规参考题 |
+| **4 套模考蓝图** | 视距内（100 题 / 120 分钟 / 70 分）、超视距（100 题 / 120 分钟 / 80 分）、教员（40 题 / 每题 2.5 分 / 60 分钟 / 80 分）、实践综合问答（10 题 / 20 分钟 / 7 分） |
+| **备考地图与实训联动** | 5 阶段学习路径与 12 章进度/正确率跟踪，关联跳转对应 3D 实训舱 |
+| **练习与复盘** | 按 12 章 / 7 科目顺序或随机刷题、全库检索、错题本、收藏夹、成绩单与逐题解析（含快捷键） |
+
+> 题库由整理清洗的 CAAC 备考资料（2,497 题）与原创 2024 法规核心题（158 题）组成，非官方闭卷原题库，仅供教学与备考自测；原始资料文档未纳入仓库。
 
 ---
 
@@ -116,15 +129,15 @@ flowchart LR
     B["Blender Python\n(script/blender/)"] -->|".glb & 预览图"| P["frontend/public/\nmodels/ & images/"]
   end
   subgraph FE["前端应用 (React 18 + Vite 5)"]
-    UI["实训舱 / 场景大厅\nThree.js · React Flow · dnd-kit"]
+    UI["实训舱 / 场景大厅 / 考证题库\nThree.js · React Flow · dnd-kit"]
     SIM["仿真与规则引擎\n(纯前端独立运行 3 大行业场景)"]
   end
   subgraph BE["轻量只读后端 (Express 4)"]
-    API["/api/dashboard\n/api/experiments\n/api/modules/:key"]
-    DATA["静态课程数据\n(backend/src/content/)"]
+    API["/api/dashboard · /api/experiments\n/api/modules/:key · /api/exam*"]
+    DATA["静态课程与题库数据\n(backend/src/content/)"]
   end
   P --> UI
-  UI <-->|"HTTP JSON (5 核心模块)"| API
+  UI <-->|"HTTP JSON (5 核心模块 + 题库)"| API
   DATA --> API
   UI --- SIM
 ```
@@ -249,6 +262,8 @@ RATE_LIMIT_MAX_REQUESTS=100
 | `GET` | `/api/dashboard` | 核心训练模块目录 |
 | `GET` | `/api/experiments` | 实验列表摘要 |
 | `GET` | `/api/modules/:key` | 指定模块详情（`structure` / `circuit` / `assembly` / `fault` / `flight`） |
+| `GET` | `/api/exam/summary` | 考证题库汇总信息（题量、章节、蓝图、清洗统计，不含题干） |
+| `GET` | `/api/exam` | 完整题库与筛选查询（支持 `bank`、`category`、`chapter`、`excludeLegacy=1`、`q`） |
 
 ---
 
@@ -296,7 +311,7 @@ npm test -- --run
 
 ## 后续规划（Roadmap）
 
-当前版本保留「前端 + 轻量只读后端」架构，后端仅向 5 个核心实训舱（`structure` / `circuit` / `assembly` / `fault` / `flight`）提供静态课程目录接口；场景大厅与 3 个行业场景已可纯前端独立运行。后续计划如下：
+当前版本保留「前端 + 轻量只读后端」架构，后端为 5 个核心实训舱（`structure` / `circuit` / `assembly` / `fault` / `flight`）及考证题库（`/exam`）提供静态只读接口；场景大厅与 3 个行业场景已可纯前端独立运行。后续计划如下：
 
 - **架构与部署**
   - 按需扩展后端为完整教学服务（持久化数据库、用户与角色体系、训练记录存档、任务发布与自动评分）；

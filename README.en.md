@@ -39,7 +39,7 @@
 
 <br />
 
-> **Ready Out of the Box**: No login, database, or Docker environment required. The home page provides a 3D hangar showcase and a 3×3 lab matrix portal covering **5 core training modules** (from structural disassembly to flight control) and **3 industry application scenarios** (crop protection, aerial surveying, and drone soccer).
+> **Ready Out of the Box**: No login, database, or Docker environment required. The home page provides a 3D hangar showcase and a 3×3 lab matrix portal covering **5 core training modules**, **3 industry application scenarios** (crop protection, aerial surveying, and drone soccer), and a **2,655-question CAAC exam bank & CBT mock exam module (`/exam`)**.
 
 ---
 
@@ -62,6 +62,19 @@
 | **Crop Protection** | `/scenarios/crop-protection` | Agricultural spraying route planning and precision swath simulation |
 | **Aerial Surveying** | `/scenarios/surveying` | Orthophoto (DOM), 5-direction oblique photography, LiDAR point-cloud capture, and GCP accuracy review |
 | **Drone Soccer** | `/scenarios/drone-football` | FIDA Class 40 (D-40) / FAI F9A-A 3D netted arena matches with offside and penalty rules |
+
+### CAAC Exam Bank & CBT Mock Exam (`/exam`)
+
+Aligned with China's *Interim Regulation on the Flight Management of Unmanned Aircraft* (effective 2024-01-01), `CCAR-92`, and CAAC multirotor pilot exam blueprints, styled as a light CBT exam sheet with browser-local progress storage:
+
+| Feature | Details |
+| :--- | :--- |
+| **Question Pool (2,655 Qs)** | **2,199** theory & instructor questions + **456** standalone oral Q&A questions; flags `77` legacy-rule items with a one-click filter |
+| **4 Mock Exam Blueprints** | VLOS (100 Q / 120 min / 70 pass), BVLOS (100 Q / 120 min / 80 pass), Instructor (40 Q / 2.5 pts each / 60 min / 80 pass), Oral Q&A (10 Q / 20 min / 7 pass) |
+| **Study Roadmap & 3D Links** | 5-stage syllabus ledger tracking coverage & accuracy across 12 chapters, linking directly to corresponding 3D training bays |
+| **Practice & Review** | Chapter (12) / category (7) sequential or shuffled drills, full-bank search, wrong-answer book, favorites, printable-style score sheet, and keyboard shortcuts |
+
+> Composed of 2,497 cleaned CAAC study questions plus 158 original 2024 regulation questions. This is not an official closed exam bank and is intended for education and self-testing; raw source documents are excluded from the repository.
 
 ---
 
@@ -116,15 +129,15 @@ flowchart LR
     B["Blender Python\n(script/blender/)"] -->|".glb & Previews"| P["frontend/public/\nmodels/ & images/"]
   end
   subgraph FE["Frontend (React 18 + Vite 5)"]
-    UI["Training Bays & Scenario Lobby\nThree.js · React Flow · dnd-kit"]
+    UI["Training Bays · Lobby · CBT Exam\nThree.js · React Flow · dnd-kit"]
     SIM["Simulation & Rule Engines\n(3 standalone frontend scenarios)"]
   end
   subgraph BE["Lightweight Read-Only API (Express 4)"]
-    API["/api/dashboard\n/api/experiments\n/api/modules/:key"]
-    DATA["Static Course Content\n(backend/src/content/)"]
+    API["/api/dashboard · /api/experiments\n/api/modules/:key · /api/exam*"]
+    DATA["Static Courses & Exam Bank\n(backend/src/content/)"]
   end
   P --> UI
-  UI <-->|"HTTP JSON (5 core modules)"| API
+  UI <-->|"HTTP JSON (5 core modules + exam)"| API
   DATA --> API
   UI --- SIM
 ```
@@ -249,6 +262,8 @@ Read-only endpoints:
 | `GET` | `/api/dashboard` | Core training module catalog |
 | `GET` | `/api/experiments` | Summary list of experiments |
 | `GET` | `/api/modules/:key` | Module details (`structure` / `circuit` / `assembly` / `fault` / `flight`) |
+| `GET` | `/api/exam/summary` | Exam bank metadata (counts, chapters, blueprints, cleaning stats; excludes stems) |
+| `GET` | `/api/exam` | Full exam bank & filtered search (`bank`, `category`, `chapter`, `excludeLegacy=1`, `q`) |
 
 ---
 
@@ -296,7 +311,7 @@ Code formatting is available via `npm run lint:fix` and `npm run format`.
 
 ## Roadmap
 
-The current release keeps a "frontend + lightweight read-only backend" architecture: the backend serves static course catalogs solely for the 5 core training bays (`structure` / `circuit` / `assembly` / `fault` / `flight`), while the scenario lobby and all 3 industry scenarios already run purely on the frontend. Planned improvements include:
+The current release keeps a "frontend + lightweight read-only backend" architecture: the backend serves static read-only catalogs for the 5 core training bays (`structure` / `circuit` / `assembly` / `fault` / `flight`) and the `/exam` question bank, while the scenario lobby and all 3 industry scenarios already run purely on the frontend. Planned improvements include:
 
 - **Architecture & Deployment**
   - Optionally expand the backend into a full teaching platform (persistent database, user & role system, training logs, assignment publishing, and automated grading);
