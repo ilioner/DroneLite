@@ -6,7 +6,10 @@ backend/node_modules/
 # build outputs
 dist/
 frontend/dist/
+frontend/public/static-api/
 backend/dist/
+src-tauri/target/
+src-tauri/gen/
 
 # environment / secrets
 .env

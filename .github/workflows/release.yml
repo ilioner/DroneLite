@@ -1,0 +1,101 @@
+name: Release Desktop Installers
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: '--target aarch64-apple-darwin'
+            target: aarch64-apple-darwin
+          - platform: macos-latest
+            args: '--target x86_64-apple-darwin'
+            target: x86_64-apple-darwin
+          - platform: ubuntu-22.04
+            args: ''
+            target: ''
+          - platform: windows-latest
+            args: ''
+            target: ''
+
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install Linux system dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libxdo-dev
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Rust build artifacts
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install backend and frontend dependencies
+        run: |
+          npm --prefix backend ci
+          npm --prefix frontend ci
+
+      - name: Build and publish Tauri installers
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        with:
+          projectPath: .
+          tagName: ${{ github.event_name == 'workflow_dispatch' && (inputs.tag || 'v1.0.0') || github.ref_name }}
+          releaseName: DroneLite ${{ github.event_name == 'workflow_dispatch' && (inputs.tag || 'v1.0.0') || github.ref_name }}
+          releaseBody: |
+            Cross-platform offline desktop installers for **DroneLite** (3D drone simulation & CAAC exam bank, powered by Rust + Tauri v2 — no Node.js or database required).
+
+            ### Downloads
+            - **macOS (Apple Silicon, M1/M2/M3/M4)**: `DroneLite_*_aarch64.dmg`
+            - **macOS (Intel)**: `DroneLite_*_x64.dmg`
+            - **Windows (x64)**: `DroneLite_*_x64-setup.exe` (recommended, current-user install) or `DroneLite_*_x64_en-US.msi`
+            - **Linux (x64)**: `DroneLite_*_amd64.AppImage`, `DroneLite_*_amd64.deb`, or `DroneLite_*.rpm`
+
+            ### First-Launch Notes (Unsigned Builds)
+            - **macOS**: If Gatekeeper warns the app is unverified, run: `xattr -cr /Applications/DroneLite.app` or right-click → **Open**.
+            - **Windows**: If SmartScreen prompts, click **More info** → **Run anyway**.
+            - **Linux AppImage**: Run `chmod +x DroneLite_*.AppImage && ./DroneLite_*.AppImage`.
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}

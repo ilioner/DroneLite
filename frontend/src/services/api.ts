@@ -36,8 +36,27 @@ export interface ModuleSnapshot {
   content: Record<string, unknown>;
 }
 
+export function resolveApiUrl(path: string): string {
+  if (import.meta.env.VITE_STATIC_API !== 'true') {
+    return path;
+  }
+
+  const cleanPath = path.split('?')[0];
+  if (cleanPath === '/api/dashboard') return '/static-api/dashboard.json';
+  if (cleanPath === '/api/experiments') return '/static-api/experiments.json';
+  if (cleanPath === '/api/exam/summary') return '/static-api/exam/summary.json';
+  if (cleanPath === '/api/exam') return '/static-api/exam/index.json';
+
+  const moduleMatch = /^\/api\/modules\/([^/]+)$/.exec(cleanPath);
+  if (moduleMatch) {
+    return `/static-api/modules/${moduleMatch[1]}.json`;
+  }
+
+  return path;
+}
+
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(resolveApiUrl(path), {
     ...init,
     headers: {
       'Content-Type': 'application/json',
