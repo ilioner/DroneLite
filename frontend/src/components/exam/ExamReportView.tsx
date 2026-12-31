@@ -229,7 +229,7 @@ export function ExamReportView({
               错题本
             </ActionButton>
             <ActionButton $size="sm" onClick={onBackToOverview}>
-              返回
+              返回题库
             </ActionButton>
           </FilterBar>
         </SheetHeader>

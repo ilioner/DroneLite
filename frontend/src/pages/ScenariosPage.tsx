@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Compass, Lightning } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Compass, Lightning } from '@phosphor-icons/react';
 import { scenarioDefinitions, type ScenarioDefinition } from '@/components/scenarios/registry';
 
 type Accent = ScenarioDefinition['accent'];
@@ -270,6 +270,49 @@ const LaunchButton = styled.button<{ $accent: Accent }>`
   }
 `;
 
+const HeaderActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+`;
+
+const BackHomeButton = styled.button`
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  background: rgba(15, 25, 41, 0.8);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+
+  &:hover {
+    border-color: rgba(34, 211, 238, 0.56);
+    background: rgba(34, 211, 238, 0.14);
+    color: #f8fafc;
+  }
+`;
+
+const BreadcrumbBtn = styled.button`
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #67e8f9;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+`;
+
 const scenarioSpecs: Record<string, { code: string; specs: string[] }> = {
   'crop-protection': {
     code: 'SIM-OPS // 01',
@@ -294,7 +337,10 @@ export default function ScenariosPage() {
         <div>
           <Eyebrow>
             <Compass size={14} weight="bold" aria-hidden="true" />
-            实训中心 / 场景模拟 · FIELD SIMULATOR
+            <BreadcrumbBtn type="button" onClick={() => navigate('/')}>
+              实训中心
+            </BreadcrumbBtn>
+            <span>/ 场景模拟 · FIELD SIMULATOR</span>
           </Eyebrow>
           <Title id="page-title" tabIndex={-1}>
             场景模拟
@@ -303,10 +349,16 @@ export default function ScenariosPage() {
             选择一个应用场景直接进入沉浸式三维演练。场景结果只在当前页面保留，不计入训练成绩。
           </Description>
         </div>
-        <BadgePill $accent="cyan">
-          <Lightning size={13} weight="fill" aria-hidden="true" />
-          即时体验
-        </BadgePill>
+        <HeaderActions>
+          <BadgePill $accent="cyan">
+            <Lightning size={13} weight="fill" aria-hidden="true" />
+            即时体验
+          </BadgePill>
+          <BackHomeButton type="button" onClick={() => navigate('/')}>
+            <ArrowLeft size={14} weight="bold" aria-hidden="true" />
+            返回主页
+          </BackHomeButton>
+        </HeaderActions>
       </MissionHeader>
 
       <Grid aria-label="可用模拟场景">

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="DroneLite">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0d1d2d" stroke="#2c4963" stroke-width="1.5" />
+
+  <!-- Quad X symmetrical arms (exact stop at motor bells) -->
+  <line x1="26.2" y1="26.2" x2="17" y2="17" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="37.8" y1="26.2" x2="47" y2="17" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="37.8" y1="37.8" x2="47" y2="47" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="26.2" y1="37.8" x2="17" y2="47" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" />
+
+  <!-- Forward nose heading chevron -->
+  <path d="M29.2 15.6L32 12.4L34.8 15.6" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- 4 precision open-inner rotor arcs (CW cyan pair / CCW white pair) -->
+  <!-- Circumference = 2 * pi * 8.4 = 52.78 -> 39.6 solid (270 deg) + 13.2 gap (90 deg facing hub) -->
+  <circle cx="17" cy="17" r="8.4" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="39.6 13.2" stroke-linecap="round" transform="rotate(90 17 17)" />
+  <circle cx="17" cy="17" r="2.7" fill="#22d3ee" />
+
+  <circle cx="47" cy="17" r="8.4" stroke="#f1f5f9" stroke-width="2.4" stroke-dasharray="39.6 13.2" stroke-linecap="round" transform="rotate(180 47 17)" />
+  <circle cx="47" cy="17" r="2.7" fill="#f1f5f9" />
+
+  <circle cx="47" cy="47" r="8.4" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="39.6 13.2" stroke-linecap="round" transform="rotate(270 47 47)" />
+  <circle cx="47" cy="47" r="2.7" fill="#22d3ee" />
+
+  <circle cx="17" cy="47" r="8.4" stroke="#f1f5f9" stroke-width="2.4" stroke-dasharray="39.6 13.2" stroke-linecap="round" />
+  <circle cx="17" cy="47" r="2.7" fill="#f1f5f9" />
+
+  <!-- Central octagonal flight controller hub -->
+  <polygon points="28.8,24.6 35.2,24.6 39.4,28.8 39.4,35.2 35.2,39.4 28.8,39.4 24.6,35.2 24.6,28.8" fill="#0d1d2d" stroke="#f8fafc" stroke-width="2.1" stroke-linejoin="round" />
+  <circle cx="32" cy="32" r="2.5" fill="#22d3ee" />
+</svg>

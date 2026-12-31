@@ -148,19 +148,6 @@ export const LAB_BAY_CATALOG: Record<NineGridBayId, NineGridBayDefinition> = {
   },
 };
 
-/** 9-tile menu for the global pop-up 3D Nine-Grid Launcher (includes Home & Surveying). */
-export const OVERLAY_NINE_GRID_IDS: NineGridBayId[] = [
-  'home',
-  'structure',
-  'circuit',
-  'assembly',
-  'fault',
-  'flight',
-  'crop-protection',
-  'surveying',
-  'scenarios',
-];
-
 /** 9-tile interactive 3D Nine-Grid directly inside the Home Lab Lobby (5 labs + 3 scenarios + scenario lobby). */
 export const LOBBY_NINE_GRID_IDS: NineGridBayId[] = [
   'structure',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { ThemeProvider } from '@emotion/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import MainLayout from './MainLayout';
@@ -13,6 +13,8 @@ function renderLayout(path = '/structure') {
         <Routes>
           <Route element={<MainLayout />}>
             <Route index element={<div>实训中心内容</div>} />
+            <Route path="/scenarios" element={<div>场景模拟大厅</div>} />
+            <Route path="/scenarios/crop-protection" element={<div>植保模拟内容</div>} />
             <Route
               path="/structure"
               element={
@@ -30,46 +32,47 @@ function renderLayout(path = '/structure') {
 }
 
 describe('MainLayout', () => {
-  it('opens the 3D nine-grid lab launcher and marks the active chamber', () => {
+  it('merges the training title into the application header without matrix launcher or account controls', async () => {
     renderLayout('/structure');
-
-    const menu = screen.getByLabelText('打开主导航');
-    fireEvent.click(menu);
-
-    expect(menu).toHaveAttribute('aria-expanded', 'true');
-    const navigation = screen.getByLabelText('主导航');
-    expect(within(navigation).getByRole('link', { name: '结构认知' })).toHaveAttribute('aria-current', 'page');
-    expect(within(navigation).getByRole('link', { name: '场景模拟' })).toBeInTheDocument();
-    expect(within(navigation).getByLabelText('实训中心')).toHaveAttribute('title', '实训中心');
-    expect(within(navigation).getAllByRole('link')).toHaveLength(9);
-  });
-
-  it('merges the training title into the application header without account controls', async () => {
-    renderLayout();
 
     const banner = screen.getByRole('banner');
     expect(await within(banner).findByRole('heading', { name: '从整机构型到系统协同' })).toBeInTheDocument();
+    expect(within(banner).getByRole('button', { name: '返回主页' })).toBeInTheDocument();
+    expect(within(banner).queryByLabelText('打开主导航')).not.toBeInTheDocument();
+    expect(within(banner).queryByText('实验舱矩阵')).not.toBeInTheDocument();
     expect(within(banner).queryByText('部件拆解与系统理解')).not.toBeInTheDocument();
     expect(within(banner).queryByRole('button', { name: /登录|退出/ })).not.toBeInTheDocument();
     expect(within(screen.getByRole('main')).queryByRole('heading', { name: '从整机构型到系统协同' })).not.toBeInTheDocument();
   });
 
-  it('keeps the standard application header on ordinary pages', () => {
+  it('keeps the standard application header on the home page with exam bank entry', () => {
     renderLayout('/');
 
     const banner = screen.getByRole('banner');
     expect(within(banner).getByText('实训中心')).toBeInTheDocument();
     expect(within(banner).getByText('选择模块并进入三维仿真实训')).toBeInTheDocument();
+    expect(within(banner).getByRole('button', { name: '进入考证题库' })).toBeInTheDocument();
+    expect(within(banner).queryByRole('button', { name: '返回主页' })).not.toBeInTheDocument();
+    expect(within(banner).queryByLabelText('打开主导航')).not.toBeInTheDocument();
+    expect(within(banner).queryByText('实验舱矩阵')).not.toBeInTheDocument();
   });
 
-  it('opens and closes the nine-grid navigation overlay with Escape', () => {
-    renderLayout();
-    const menu = screen.getByLabelText('打开主导航');
+  it('shows a home return button on the scenarios lobby without the matrix launcher', () => {
+    renderLayout('/scenarios');
 
-    fireEvent.click(menu);
-    expect(menu).toHaveAttribute('aria-expanded', 'true');
+    const banner = screen.getByRole('banner');
+    expect(within(banner).getByText('场景模拟')).toBeInTheDocument();
+    expect(within(banner).getByRole('button', { name: '返回主页' })).toBeInTheDocument();
+    expect(within(banner).queryByLabelText('打开主导航')).not.toBeInTheDocument();
+    expect(within(banner).queryByText('实验舱矩阵')).not.toBeInTheDocument();
+  });
 
-    fireEvent.keyDown(window, { key: 'Escape' });
-    expect(menu).toHaveAttribute('aria-expanded', 'false');
+  it('shows a scenario return button on sub-scenario pages without the matrix launcher', () => {
+    renderLayout('/scenarios/crop-protection');
+
+    const banner = screen.getByRole('banner');
+    expect(within(banner).getByRole('button', { name: '返回场景列表' })).toBeInTheDocument();
+    expect(within(banner).queryByLabelText('打开主导航')).not.toBeInTheDocument();
+    expect(within(banner).queryByText('实验舱矩阵')).not.toBeInTheDocument();
   });
 });

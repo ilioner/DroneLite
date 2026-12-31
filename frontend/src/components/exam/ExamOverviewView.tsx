@@ -42,6 +42,30 @@ const HeaderTop = styled.div`
   padding: 18px 20px;
 `;
 
+const Breadcrumb = styled.nav`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: ${({ theme }) => theme.colors.textMuted};
+  margin-bottom: 2px;
+
+  button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: ${({ theme }) => theme.colors.accent};
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+`;
+
 const TitleBlock = styled.div`
   display: flex;
   flex-direction: column;
@@ -358,6 +382,7 @@ interface ExamOverviewViewProps {
   onStartFavorites: () => void;
   onClearWrongBook: () => void;
   onNavigateLab: (path: string) => void;
+  onBackHome: () => void;
 }
 
 export function ExamOverviewView({
@@ -379,6 +404,7 @@ export function ExamOverviewView({
   onStartFavorites,
   onClearWrongBook,
   onNavigateLab,
+  onBackHome,
 }: ExamOverviewViewProps) {
   const [practiceDimension, setPracticeDimension] = useState<'chapter' | 'category'>('chapter');
   const [searchQuery, setSearchQuery] = useState('');
@@ -435,6 +461,13 @@ export function ExamOverviewView({
       <HeaderBar>
         <HeaderTop>
           <TitleBlock>
+            <Breadcrumb aria-label="面包屑导航">
+              <button type="button" onClick={onBackHome}>
+                首页
+              </button>
+              <span aria-hidden="true">/</span>
+              <span>考证题库</span>
+            </Breadcrumb>
             <h1 id="page-title" tabIndex={-1}>
               无人机考证题库
             </h1>

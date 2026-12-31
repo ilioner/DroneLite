@@ -1,6 +1,6 @@
-import { useEffect, useState, type RefCallback, type RefObject } from 'react';
+import { useEffect, useState, type RefCallback } from 'react';
 import styled from '@emotion/styled';
-import { CornersIn, CornersOut, GraduationCap, SquaresFour, Timer } from '@phosphor-icons/react';
+import { ArrowLeft, CornersIn, CornersOut, GraduationCap, House, Timer } from '@phosphor-icons/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { IconButton, Inline } from '@/components/ui/primitives';
 import { getRouteMeta } from './navigation';
@@ -85,40 +85,6 @@ const HudIconButton = styled(IconButton)`
   }
 `;
 
-const NineGridTrigger = styled.button<{ $active: boolean }>`
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 12px;
-  border: 1px solid ${({ $active }) => ($active ? 'rgba(34, 211, 238, 0.68)' : 'rgba(56, 189, 248, 0.3)')};
-  border-radius: 8px;
-  background: ${({ $active }) =>
-    $active
-      ? 'linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(14, 116, 144, 0.4))'
-      : 'rgba(14, 24, 40, 0.86)'};
-  color: ${({ $active }) => ($active ? '#e0faff' : '#cbd5e1')};
-  box-shadow: ${({ $active }) => ($active ? '0 0 18px rgba(34, 211, 238, 0.28)' : 'none')};
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
-
-  &:hover {
-    border-color: rgba(34, 211, 238, 0.68);
-    background: rgba(34, 211, 238, 0.16);
-    color: #f8fafc;
-    box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
-  }
-
-  span {
-    @media (max-width: 768px) {
-      display: none;
-    }
-  }
-`;
-
 const ExamNavButton = styled.button<{ $active: boolean }>`
   height: 36px;
   display: inline-flex;
@@ -157,25 +123,33 @@ const FullscreenButton = styled(HudIconButton)`
 `;
 
 const Brand = styled.button`
-  position: relative;
-  width: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
   height: 34px;
+  padding: 0;
   flex: 0 0 auto;
-  border: 1px solid ${({ theme }) => theme.lab.borderBright};
-  border-radius: ${({ theme }) => theme.radii.sm};
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.22) 0%, rgba(14, 116, 144, 0.34) 100%);
-  color: #e0faff;
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  font-family: ${({ theme }) => theme.typography.mono};
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   cursor: pointer;
-  transition: transform ${({ theme }) => theme.transitions.fast}, box-shadow ${({ theme }) => theme.transitions.fast};
+  transition: transform ${({ theme }) => theme.transitions.fast}, opacity ${({ theme }) => theme.transitions.fast};
+
+  img {
+    display: block;
+    width: 34px;
+    height: 34px;
+  }
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 0 22px rgba(34, 211, 238, 0.38);
+    opacity: 0.92;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
   }
 `;
 
@@ -244,18 +218,12 @@ function formatElapsed(seconds: number): string {
 }
 
 interface HeaderProps {
-  navOpen: boolean;
   training: boolean;
-  onToggleNav: () => void;
-  menuButtonRef: RefObject<HTMLButtonElement>;
   trainingHeaderRef: RefCallback<HTMLDivElement>;
 }
 
 const Header = ({
-  navOpen,
   training,
-  onToggleNav,
-  menuButtonRef,
   trainingHeaderRef,
 }: HeaderProps) => {
   const location = useLocation();
@@ -301,25 +269,18 @@ const Header = ({
     }
   };
 
+  const isHome = location.pathname === '/';
+  const isSubScenario = location.pathname.startsWith('/scenarios/');
+
   return (
     <HeaderBar $training={training}>
       <Leading>
-        <NineGridTrigger
-          ref={menuButtonRef}
-          type="button"
-          $active={navOpen}
-          onClick={onToggleNav}
-          aria-label="打开主导航"
-          aria-expanded={navOpen}
-          aria-controls="app-navigation"
-          title="打开三维九宫格实验舱导航"
+        <Brand
+          onClick={() => navigate('/')}
+          aria-label="返回 DroneLite 实训中心"
+          title="返回主页"
         >
-          <SquaresFour size={18} weight="duotone" color="#22d3ee" aria-hidden="true" />
-          <span>实验舱矩阵</span>
-        </NineGridTrigger>
-
-        <Brand onClick={() => navigate('/')} aria-label="返回 DroneLite 实训中心">
-          UAS
+          <img src="/logo.svg" alt="DroneLite" width={34} height={34} />
         </Brand>
         {!training ? (
           <TitleBlock>
@@ -332,19 +293,40 @@ const Header = ({
       <TrainingSlot ref={trainingHeaderRef} $active={training} data-training-header-slot />
 
       <Toolbar gap={2}>
-        {!training ? (
+        {isHome ? (
           <ExamNavButton
             type="button"
-            $active={location.pathname === '/exam'}
+            $active={false}
             onClick={() => navigate('/exam')}
             aria-label="进入考证题库"
-            aria-current={location.pathname === '/exam' ? 'page' : undefined}
             title="CAAC 无人机执照理论考证题库"
           >
             <GraduationCap size={17} weight="duotone" color="#22d3ee" aria-hidden="true" />
             <span>考证题库</span>
           </ExamNavButton>
-        ) : null}
+        ) : isSubScenario ? (
+          <ExamNavButton
+            type="button"
+            $active={false}
+            onClick={() => navigate('/scenarios')}
+            aria-label="返回场景列表"
+            title="返回场景模拟大厅"
+          >
+            <ArrowLeft size={16} weight="bold" color="#22d3ee" aria-hidden="true" />
+            <span>返回场景</span>
+          </ExamNavButton>
+        ) : (
+          <ExamNavButton
+            type="button"
+            $active={false}
+            onClick={() => navigate('/')}
+            aria-label="返回主页"
+            title="返回实训中心主页"
+          >
+            <House size={17} weight="duotone" color="#22d3ee" aria-hidden="true" />
+            <span>返回主页</span>
+          </ExamNavButton>
+        )}
         {training ? (
           <>
             <SessionClock aria-label="本次实训计时" title="实训计时">

@@ -23,7 +23,7 @@ function App() {
         <Route element={<MainLayout />}>
           <Route index element={<HomePage />} />
           <Route path="/structure" element={<StructurePage />} />
-          <Route path="/components" element={<StructurePage />} />
+          <Route path="/components" element={<Navigate to="/structure" replace />} />
           <Route path="/circuit" element={<CircuitPage />} />
           <Route path="/assembly" element={<AssemblyPage />} />
           <Route path="/fault" element={<FaultPage />} />

@@ -143,6 +143,7 @@ function renderExamPage(initialEntry = '/exam') {
           future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
+            <Route path="/" element={<div>实训中心主页</div>} />
             <Route path="/exam" element={<ExamPage />} />
             <Route path="/flight" element={<div>飞行仿真实验舱</div>} />
           </Routes>
@@ -229,5 +230,15 @@ describe('ExamPage', () => {
     await user.click(screen.getByRole('button', { name: /3D 飞行仿真/ }));
 
     expect(await screen.findByText('飞行仿真实验舱')).toBeInTheDocument();
+  });
+
+  it('navigates cleanly back to home from the exam breadcrumb', async () => {
+    const user = userEvent.setup();
+    renderExamPage();
+
+    await screen.findByText('无人机考证题库');
+    await user.click(screen.getByRole('button', { name: '首页' }));
+
+    expect(await screen.findByText('实训中心主页')).toBeInTheDocument();
   });
 });

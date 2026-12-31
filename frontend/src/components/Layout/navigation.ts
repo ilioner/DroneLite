@@ -97,7 +97,6 @@ const trainingRoutePaths = new Set([
   '/assembly',
   '/fault',
   '/flight',
-  '/scenarios',
   '/scenarios/crop-protection',
   '/scenarios/surveying',
   '/scenarios/drone-football',

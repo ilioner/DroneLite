@@ -512,6 +512,7 @@ export default function ExamPage() {
         onStartFavorites={() => handleStartPractice('favorites')}
         onClearWrongBook={() => updateProgress((prev) => clearWrongBook(prev))}
         onNavigateLab={(path) => navigate(path)}
+        onBackHome={() => navigate('/')}
       />
     </ExamPageContainer>
   );

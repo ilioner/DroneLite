@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import styled from '@emotion/styled';
 import Header from './Header';
-import { LabGridMenu } from './LabGridMenu';
 import { TrainingHeaderPortalContext } from './TrainingHeaderPortal';
 import { isDarkLabCanvasRoute, isFullBleedLabRoute, isTrainingRoute } from './navigation';
 
@@ -66,72 +65,20 @@ const SkipLink = styled.a`
 
 const MainLayout = () => {
   const location = useLocation();
-  const [navOverlayOpen, setNavOverlayOpen] = useState(false);
   const [trainingHeaderTarget, setTrainingHeaderTarget] = useState<HTMLElement | null>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const navRef = useRef<HTMLElement>(null);
 
   const training = isTrainingRoute(location.pathname);
   const fullBleed = isFullBleedLabRoute(location.pathname);
   const labDark = isDarkLabCanvasRoute(location.pathname);
-
-  useEffect(() => {
-    if (!navOverlayOpen) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    navRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setNavOverlayOpen(false);
-        menuButtonRef.current?.focus();
-        return;
-      }
-
-      if (event.key === 'Tab') {
-        const focusable = Array.from(
-          navRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []
-        );
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (!first || !last) {
-          return;
-        }
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [navOverlayOpen]);
-
-  const closeNav = () => setNavOverlayOpen(false);
 
   return (
     <TrainingHeaderPortalContext.Provider value={trainingHeaderTarget}>
       <Shell $training={training} $labDark={labDark}>
         <SkipLink href="#main-content">跳到主要内容</SkipLink>
         <Header
-          navOpen={navOverlayOpen}
           training={training}
-          onToggleNav={() => setNavOverlayOpen((prev) => !prev)}
-          menuButtonRef={menuButtonRef}
           trainingHeaderRef={setTrainingHeaderTarget}
         />
-
-        <LabGridMenu ref={navRef} open={navOverlayOpen} onClose={closeNav} />
 
         <Main id="main-content" tabIndex={-1} $fullBleed={fullBleed} $labDark={labDark}>
           <Content $fullBleed={fullBleed}>

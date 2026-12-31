@@ -434,7 +434,7 @@ export function ExamRunnerView({
         <TopBarRow>
           <TopBarGroup>
             <ActionButton $size="sm" onClick={handleRequestExit}>
-              返回
+              返回题库
             </ActionButton>
             <strong style={{ fontSize: 14, color: '#102333' }}>{title}</strong>
             <span style={{ fontSize: 12, color: '#5e7180', fontFamily: 'monospace' }}>

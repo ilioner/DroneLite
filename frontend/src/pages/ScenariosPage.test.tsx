@@ -21,5 +21,6 @@ describe('ScenariosPage', () => {
     expect(screen.getByRole('heading', { name: '无人机足球' })).toBeInTheDocument();
     expect(screen.getAllByText('无需任务')).toHaveLength(3);
     expect(screen.getAllByRole('button', { name: /开始体验/ })).toHaveLength(3);
+    expect(screen.getByRole('button', { name: '返回主页' })).toBeInTheDocument();
   });
 });
