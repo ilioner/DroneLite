@@ -693,10 +693,6 @@ code {
   color: var(--ink);
 }
 
-.footer-sep {
-  color: var(--ink-subtle);
-}
-
 /* Reveal on scroll */
 .reveal {
   opacity: 0;
